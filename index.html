@@ -1253,6 +1253,8 @@ function say(text){
 if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{TTS=t}).catch(()=>{});
 
 window.addEventListener('hashchange',route);
+/* a link to the page you're already on fires no hashchange: re-render it ourselves */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;const h=a.getAttribute('href');if(h===location.hash||(h==='#path'&&!location.hash)){e.preventDefault();route();window.scrollTo(0,0)}});
 route();connect();
 window.__conj=conj;window.__VB=VB;window.__eng=eng;window.__UNITS=UNITS;
 }
