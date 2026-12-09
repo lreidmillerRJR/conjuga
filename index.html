@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conjuga Spanish Verbs</title>
+<meta name="claude:search" content="A Spanish verb conjugation trainer with fourteen units, from the regular present through reflexive verbs to the subjunctive, with short lessons, typed practice and spaced repetition over about 250 common verbs. Includes sentence drills (preterite vs imperfect, reflexive or not, subjunctive vs indicative), five daily A2/B1 words of the day with a quiz, and verb tables searchable in Spanish or English. Cobalt and saffron tile styling; similar to an Anki-style flashcard drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, warm and clear, a little proud of Spanish
+   IDEA a set of azulejo tiles: every verb form is a blue stem tile joined to a saffron ending tile
+   PICTURE the practice card itself, large, with the answer laid out as tiles; on home, the path of unit tiles
+   COLOUR cobalt #1d3fa8 field, white ground, saffron #f5b400 endings, pimentón red for irregulars
+   TYPE Outfit for display, Inter for text
+   LAYOUT cobalt top band with title and today panel, unit tiles below; one centred card in practice; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1330);--ink:light-dark(#121a33,#eef1fb);--mute:light-dark(#566084,#a6aed0);--band:light-dark(#1d3fa8,#15256a);--blue:light-dark(#1d3fa8,#8ea6ff);--sun:#f5b400;--sunt:light-dark(#ffefb8,#4b3b06);--sunk:light-dark(#6e4600,#ffd766);--stemt:light-dark(#e6ecfd,#1b2a63);--red:light-dark(#c2321f,#ff8a78);--redt:light-dark(#fde4df,#4a1a14);--ok:light-dark(#17703f,#6fdc9f);--okt:light-dark(#e2f5e9,#123b26);--line:light-dark(#dde3f3,#27325e);--card:light-dark(#ffffff,#121b3e);--soft:light-dark(#f3f5fc,#0f1838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,30px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .7em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='2'%3E%3Ccircle cx='36' cy='36' r='13'/%3E%3Ccircle cx='0' cy='0' r='23'/%3E%3Ccircle cx='72' cy='0' r='23'/%3E%3Ccircle cx='0' cy='72' r='23'/%3E%3Ccircle cx='72' cy='72' r='23'/%3E%3Cpath d='M36 15v42M15 36h42'/%3E%3C/g%3E%3C/svg%3E");color:#fff}
+.bar{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px Outfit,sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.logo i{font-style:normal;display:inline-flex;border-radius:6px;overflow:hidden;font-size:15px}
+.logo i b{background:#fff;color:#1d3fa8;padding:3px 6px}.logo i u{text-decoration:none;background:var(--sun);color:#3d2700;padding:3px 6px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+nav a:hover{background:rgba(255,255,255,.12)}nav a.on{background:#fff;color:#1d3fa8}
+.pill{background:var(--sun);color:#3d2700;border-radius:99px;padding:0 8px;font-size:13px;line-height:22px}
+.sync{font-size:13px;color:#cfd8ff;width:100%;text-align:right;margin-top:-8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding-block:22px 40px;align-items:end}
+.hero p{color:#dbe3ff;max-width:56ch;font-size:17px;margin-top:12px}
+.today{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.nums div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.nums b{display:block;font:700 26px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.nums span{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--band);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}
+.btn.sun{background:var(--sun);color:#2e1d00}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sec{padding-block:34px}
+.grp{margin-bottom:34px}
+.grp>header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.grp>header p{margin:0;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{position:relative;display:block;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px;color:inherit;text-decoration:none;transition:transform .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--blue)}
+.tile.next{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--band);color:#fff;font:700 16px Outfit,sans-serif;margin-bottom:10px}
+.tile h3{margin-bottom:4px}
+.ex{color:var(--mute);font-size:15px;margin-bottom:12px}
+.meter{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sun);border-radius:9px}
+.tmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.tag{position:absolute;top:14px;right:14px;font-size:13px;font-weight:600;background:var(--sunt);color:var(--sunk);padding:2px 9px;border-radius:99px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.word{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);min-height:120px}
+.word:hover{border-color:var(--blue)}
+.word b{font:700 24px/1.1 Outfit,sans-serif;color:var(--blue)}
+.wp{font-size:13px;color:var(--mute)}
+.wm{font-size:14px;color:var(--mute);margin-top:auto}
+.wx{display:none;font-size:15px}.wx span,.wx i{display:block;margin-top:4px}.wx i{color:var(--mute)}
+.wen{font-weight:600;color:var(--sunk);background:var(--sunt);border-radius:6px;padding:1px 6px;display:inline-block!important}
+.word.open .wx{display:block}.word.open .wm{display:none}.word.open{border-color:var(--sun)}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;padding:9px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);min-height:44px}
+.vrow:hover{background:var(--soft)}.vrow.on{background:var(--stemt)}
+.vrow b{font-weight:600;white-space:nowrap}.vrow span{color:var(--mute);font-size:14px;text-align:right}
+.vrow em{display:block;font-style:normal;font-size:13px;color:var(--sunk)}
+td.hl{background:var(--sunt)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;background:var(--soft);border-radius:18px;padding:20px}
+.how p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.set{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center;margin-top:18px;font-size:15px}
+.set label{display:flex;gap:8px;align-items:center;min-height:44px}
+.set input{width:20px;height:20px}
+.lnk{background:none;border:0;color:var(--red);text-decoration:underline;padding:8px 0;min-height:44px}
+/* tiles for forms */
+.f{display:inline-flex;border-radius:7px;overflow:hidden;font-weight:600;white-space:nowrap;vertical-align:middle}
+.f b{background:var(--stemt);color:var(--blue);padding:2px 5px;font-weight:600}
+.f u{text-decoration:none;background:var(--sunt);color:var(--sunk);padding:2px 5px}
+.f.x b{background:var(--redt);color:var(--red)}
+.f.x u{background:var(--redt);color:var(--red);border-left:1px dashed color-mix(in srgb,var(--red) 40%,transparent)}
+.f.big{font-size:clamp(30px,6vw,44px);border-radius:12px;font-family:Outfit,sans-serif}
+.f i{font-style:normal;background:var(--ink);color:var(--bg);padding:2px 5px}
+.f.big b,.f.big u,.f.big i{padding:4px 12px}
+/* unit page */
+.uhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding-block:22px 34px}
+.uhead p{color:#dbe3ff;margin-top:10px;max-width:60ch}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.lesson h3{margin:18px 0 6px}.lesson h3:first-child{margin-top:0}
+.lesson ul{padding-left:20px;margin:0 0 .7em}.lesson li{margin-bottom:6px}
+.note{background:var(--sunt);color:var(--ink);border-radius:12px;padding:12px 14px;margin:10px 0}
+.note.red{background:var(--redt)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:15px}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.pr{color:var(--mute);white-space:nowrap;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
+.chip.on{background:var(--band);color:#fff;border-color:var(--band)}
+.chip:hover{border-color:var(--blue)}
+/* practice */
+.stage{background:var(--soft);min-height:calc(100vh - 80px);padding-block:26px 60px}
+.card{max-width:680px;margin:0 auto;background:var(--card);border-radius:22px;padding:clamp(18px,4vw,34px);border:2px solid var(--line)}
+.prog{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto 16px}
+.prog .meter{flex:1;height:10px}
+.prog .meter i{background:var(--band)}
+.x{background:none;border:0;color:var(--mute);min-height:44px;padding:0 6px;font-weight:600}
+.ctag{display:inline-block;font-size:13px;font-weight:600;background:var(--stemt);color:var(--blue);padding:3px 10px;border-radius:99px;margin:0 6px 6px 0}
+.inf{font:800 clamp(38px,8vw,56px)/1 Outfit,sans-serif;letter-spacing:-.02em;margin-top:8px}
+.gl{color:var(--mute);margin-top:4px}
+.who{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.who b{font:700 30px Outfit,sans-serif;color:var(--blue)}
+.who span{color:var(--mute);font-size:17px}
+form.ans{display:flex;gap:10px}
+form.ans input{flex:1;font:600 22px Inter,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+form.ans input:focus{border-color:var(--blue);outline:none}
+form.ans input.ok{border-color:var(--ok);background:var(--okt)}
+form.ans input.bad{border-color:var(--red);background:var(--redt)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.keys button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px}
+.keys .hint{margin-left:auto;font-size:14px;color:var(--blue);background:none;border:0;min-width:0}
+.hintbox{margin-top:10px;font-size:15px;color:var(--mute)}
+.fb{margin-top:20px;border-top:2px dashed var(--line);padding-top:18px}
+.verdict{font:700 20px Outfit,sans-serif;margin-bottom:10px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--red)}.verdict.slip{color:var(--sunk)}
+.why{margin:12px 0;color:var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;margin:14px 0;font-size:15px}
+.mini div{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px}
+.mini div.cur{background:var(--soft);outline:2px solid var(--sun)}
+.mini span{color:var(--mute);font-size:13px}
+.spk{border:1px solid var(--line);background:var(--bg);color:var(--blue);border-radius:10px;min-height:44px;padding:0 12px;font-weight:600}
+.sent{font:600 clamp(22px,4vw,28px)/1.35 Outfit,sans-serif;margin:18px 0}
+.blank{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--sun);color:var(--mute);text-align:center;padding:0 6px}
+.blank.fill{color:var(--blue);border-color:var(--blue)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 22px Outfit,sans-serif}
+.opts button:hover{border-color:var(--blue)}
+.opts button.ok{border-color:var(--ok);background:var(--okt)}.opts button.bad{border-color:var(--red);background:var(--redt)}
+.opts button small{display:block;font:500 13px Inter,sans-serif;color:var(--mute)}
+.en{color:var(--mute);font-style:italic}
+.done{text-align:center}
+.score{font:800 64px/1 Outfit,sans-serif;color:var(--blue);margin:10px 0}
+.miss{text-align:left;margin:18px 0}
+.miss div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+/* tables */
+.vt{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.search{width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.vlist{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+td button.cell{background:none;border:0;padding:0;cursor:pointer;display:inline-flex;line-height:1.5}
+.f>*{display:inline-flex;align-items:center}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:12px;align-items:center}
+@media(max-width:900px){.hero,.lesson,.vt{grid-template-columns:minmax(0,1fr)}.vlist{max-height:220px}}
+@media(max-width:600px){.uhead{grid-template-columns:minmax(0,1fr)}.nums b{font-size:22px}form.ans{flex-direction:column}.opts{grid-template-columns:1fr}.sync{text-align:left}th,td{padding:6px 5px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar">
+    <a class="logo" href="#path"><i><b>habl</b><u>o</u></i>Conjuga</a>
+    <nav id="nav"><a href="#path" data-v="path">Path</a><a href="#review" data-v="review">Review <span class="pill" id="duePill">0</span></a><a href="#verbs" data-v="verbs">Verb tables</a></nav>
+    <div class="sync" id="sync">Progress saved on this device</div>
+  </div>
+  <div id="topx"></div>
+</div></header>
+<main id="main"><div class="wrap sec">Loading your path…</div></main>
+
+<script>
+{
+/* ---------- verb data: [infinitive, english, english past, options] ---------- */
+const RAW=[
+['ser','be','',{g:'to be (who or what something is)',o:{pres:['soy','eres','es','somos','sois','son'],pret:['fui','fuiste','fue','fuimos','fuisteis','fueron'],impf:['era','eras','era','éramos','erais','eran'],subj:['sea','seas','sea','seamos','seáis','sean']}}],
+['estar','be','',{g:'to be (state, location)',ps:'estuv',o:{pres:['estoy','estás','está','estamos','estáis','están'],subj:['esté','estés','esté','estemos','estéis','estén']}}],
+['tener','have','had',{yo:'tengo',sc:'ie',ps:'tuv',f:'tendr'}],
+['hacer','do','did',{g:'to do, to make',yo:'hago',ps:'hic',f:'har'}],
+['ir','go','went',{o:{pres:['voy','vas','va','vamos','vais','van'],pret:['fui','fuiste','fue','fuimos','fuisteis','fueron'],impf:['iba','ibas','iba','íbamos','ibais','iban'],subj:['vaya','vayas','vaya','vayamos','vayáis','vayan']}}],
+['poder','be able to','',{g:'to be able to, can',sc:'ue',ps:'pud',f:'podr'}],
+['decir','say','said',{g:'to say, to tell',yo:'digo',sc:'i',ps:'dij',f:'dir'}],
+['ver','see','saw',{o:{pres:['veo','ves','ve','vemos','veis','ven'],pret:['vi','viste','vio','vimos','visteis','vieron'],impf:['veía','veías','veía','veíamos','veíais','veían']}}],
+['dar','give','gave',{o:{pres:['doy','das','da','damos','dais','dan'],pret:['di','diste','dio','dimos','disteis','dieron'],subj:['dé','des','dé','demos','deis','den']}}],
+['saber','know','knew',{g:'to know (facts, how to)',yo:'sé',ps:'sup',f:'sabr',o:{subj:['sepa','sepas','sepa','sepamos','sepáis','sepan']}}],
+['querer','want','',{g:'to want, to love',sc:'ie',ps:'quis',f:'querr'}],
+['llegar','arrive','',{}],
+['pasar','pass','',{g:'to pass, to happen, to spend (time)'}],
+['deber','owe','',{g:'to owe, should, must'}],
+['poner','put','put',{yo:'pongo',ps:'pus',f:'pondr'}],
+['parecer','seem','',{yo:'parezco'}],
+['quedar','remain','',{g:'to remain, to stay'}],
+['creer','believe','',{}],
+['hablar','speak','spoke',{g:'to speak, to talk'}],
+['llevar','carry','',{g:'to carry, to wear, to take'}],
+['dejar','leave','left',{g:'to leave (behind), to let'}],
+['seguir','follow','',{g:'to follow, to keep going',yo:'sigo',ym:1,sc:'i'}],
+['encontrar','find','found',{sc:'ue'}],
+['llamar','call','',{}],
+['venir','come','came',{yo:'vengo',sc:'ie',ps:'vin',f:'vendr'}],
+['pensar','think','thought',{sc:'ie'}],
+['salir','go out','went out',{g:'to leave, to go out',yo:'salgo',f:'saldr'}],
+['volver','return','',{g:'to return, to come back',sc:'ue'}],
+['tomar','take','took',{g:'to take, to drink'}],
+['conocer','know','knew',{g:'to know (people, places), to meet',yo:'conozco'}],
+['vivir','live','',{}],
+['sentir','feel','felt',{sc:'ie'}],
+['mirar','watch','',{g:'to look at, to watch'}],
+['contar','tell','told',{g:'to count, to tell',sc:'ue'}],
+['empezar','start','',{sc:'ie'}],
+['esperar','wait','',{g:'to wait, to hope'}],
+['buscar','look for','looked for',{}],
+['entrar','enter','',{g:'to go in, to enter'}],
+['trabajar','work','',{}],
+['escribir','write','wrote',{}],
+['perder','lose','lost',{sc:'ie'}],
+['entender','understand','understood',{sc:'ie'}],
+['pedir','ask for','asked for',{g:'to ask for, to order',sc:'i'}],
+['recibir','receive','',{}],
+['recordar','remember','',{sc:'ue'}],
+['terminar','finish','',{}],
+['comenzar','begin','began',{sc:'ie'}],
+['servir','serve','',{sc:'i'}],
+['sacar','take out','took out',{}],
+['necesitar','need','',{}],
+['mantener','maintain','',{yo:'mantengo',sc:'ie',ps:'mantuv',f:'mantendr'}],
+['leer','read','read',{}],
+['caer','fall','fell',{yo:'caigo'}],
+['cambiar','change','',{}],
+['abrir','open','',{}],
+['oír','hear','heard',{o:{pres:['oigo','oyes','oye','oímos','oís','oyen']}}],
+['ganar','win','won',{g:'to win, to earn'}],
+['traer','bring','brought',{yo:'traigo',ps:'traj'}],
+['morir','die','',{sc:'ue'}],
+['aceptar','accept','',{}],
+['suponer','suppose','',{yo:'supongo',ps:'supus',f:'supondr'}],
+['comprender','understand','understood',{g:'to understand, to comprehend'}],
+['explicar','explain','',{}],
+['preguntar','ask','',{g:'to ask (a question)'}],
+['tocar','touch','',{g:'to touch, to play (an instrument)'}],
+['reconocer','recognize','',{yo:'reconozco'}],
+['estudiar','study','',{}],
+['alcanzar','reach','',{}],
+['nacer','be born','',{yo:'nazco'}],
+['correr','run','ran',{}],
+['pagar','pay','paid',{}],
+['ayudar','help','',{}],
+['jugar','play','',{g:'to play (a game or sport)',sc:'uue'}],
+['escuchar','listen','',{g:'to listen (to)'}],
+['ofrecer','offer','',{yo:'ofrezco'}],
+['aparecer','appear','',{yo:'aparezco'}],
+['conseguir','get','got',{g:'to get, to manage to',yo:'consigo',ym:1,sc:'i'}],
+['dormir','sleep','slept',{sc:'ue'}],
+['comer','eat','ate',{}],
+['beber','drink','drank',{}],
+['aprender','learn','',{}],
+['vender','sell','sold',{}],
+['comprar','buy','bought',{}],
+['usar','use','',{}],
+['viajar','travel','traveled',{}],
+['cocinar','cook','',{}],
+['cerrar','close','',{sc:'ie'}],
+['mostrar','show','',{sc:'ue'}],
+['preferir','prefer','preferred',{sc:'ie'}],
+['repetir','repeat','',{sc:'i'}],
+['conducir','drive','drove',{yo:'conduzco',ps:'conduj'}],
+['producir','produce','',{yo:'produzco',ps:'produj'}],
+['decidir','decide','',{}],
+['permitir','allow','',{}],
+['enseñar','teach','taught',{}],
+['olvidar','forget','forgot',{}],
+['cantar','sing','sang',{}],
+['bailar','dance','',{}],
+['caminar','walk','',{}],
+['limpiar','clean','',{}],
+['almorzar','have lunch','had lunch',{sc:'ue'}],
+['costar','cost','cost',{sc:'ue'}],
+['soñar','dream','',{g:'to dream (of)',sc:'ue'}],
+['devolver','give back','gave back',{sc:'ue'}],
+['compartir','share','',{}],
+['subir','go up','went up',{g:'to go up, to upload'}],
+['responder','answer','',{}],
+['dirigir','direct','',{g:'to direct, to lead',yo:'dirijo'}],
+['escoger','choose','chose',{yo:'escojo'}],
+['obtener','obtain','',{yo:'obtengo',sc:'ie',ps:'obtuv',f:'obtendr'}],
+['desayunar','have breakfast','had breakfast',{}],
+['nadar','swim','swam',{}],
+['encender','turn on','turned on',{sc:'ie'}],
+['practicar','practice','',{}],
+['cenar','have dinner','had dinner',{}],
+['mandar','send','sent',{g:'to send, to order'}],
+['preparar','prepare','',{}],
+['regresar','go back','went back',{g:'to go back, to return'}],
+['visitar','visit','',{}],
+['contestar','reply','',{g:'to answer, to reply'}],
+['llorar','cry','',{}],
+['gritar','shout','',{g:'to shout, to yell'}],
+['odiar','hate','',{}],
+['amar','love','',{}],
+['besar','kiss','',{}],
+['abrazar','hug','hugged',{}],
+['celebrar','celebrate','',{}],
+['invitar','invite','',{}],
+['firmar','sign','',{}],
+['dibujar','draw','drew',{}],
+['pintar','paint','',{}],
+['manejar','drive','drove',{g:'to drive (Latin America), to manage'}],
+['arreglar','fix','',{g:'to fix, to tidy up'}],
+['cuidar','take care of','took care of',{}],
+['guardar','keep','kept',{g:'to keep, to put away, to save'}],
+['ahorrar','save','',{g:'to save (money, time)'}],
+['gastar','spend','spent',{g:'to spend (money), to waste'}],
+['prestar','lend','lent',{}],
+['alquilar','rent','',{}],
+['cortar','cut','cut',{}],
+['lavar','wash','',{g:'to wash (something)'}],
+['secar','dry','',{}],
+['quitar','remove','',{g:'to take away, to remove'}],
+['apagar','turn off','turned off',{}],
+['funcionar','work','',{g:'to work (machines), to function'}],
+['montar','ride','rode',{}],
+['bajar','go down','went down',{g:'to go down, to lower, to download'}],
+['cruzar','cross','',{}],
+['parar','stop','stopped',{}],
+['andar','walk','',{g:'to walk, to go around',ps:'anduv'}],
+['saludar','greet','',{g:'to greet, to say hello'}],
+['molestar','bother','',{}],
+['tirar','throw','threw',{g:'to throw, to throw away'}],
+['llenar','fill','',{}],
+['evitar','avoid','',{}],
+['dudar','doubt','',{}],
+['mejorar','improve','',{}],
+['tratar','treat','',{g:'to treat; tratar de: to try to'}],
+['adivinar','guess','',{}],
+['colgar','hang up','hung up',{sc:'ue'}],
+['probar','try','tried',{g:'to try, to taste, to test',sc:'ue'}],
+['sonar','ring','rang',{g:'to ring, to sound',sc:'ue'}],
+['volar','fly','flew',{sc:'ue'}],
+['negar','deny','',{sc:'ie'}],
+['calentar','heat up','heated up',{sc:'ie'}],
+['recomendar','recommend','',{sc:'ie'}],
+['enviar','send','sent',{g:'to send (a message, a package)',on:'Accent on the í in the boot forms to keep the stress there (envío). Otherwise regular.',o:{pres:['envío','envías','envía','enviamos','enviáis','envían'],subj:['envíe','envíes','envíe','enviemos','enviéis','envíen']}}],
+['continuar','continue','',{on:'Accent on the ú in the boot forms to keep the stress there (continúo). Otherwise regular.',o:{pres:['continúo','continúas','continúa','continuamos','continuáis','continúan'],subj:['continúe','continúes','continúe','continuemos','continuéis','continúen']}}],
+['prometer','promise','',{}],
+['meter','put in','put in',{g:'to put in, to insert'}],
+['temer','fear','',{}],
+['esconder','hide','hid',{}],
+['sorprender','surprise','',{}],
+['depender','depend','',{}],
+['proteger','protect','',{yo:'protejo'}],
+['recoger','pick up','picked up',{g:'to pick up, to collect',yo:'recojo'}],
+['atender','attend to','attended to',{g:'to attend to, to serve (customers)',sc:'ie'}],
+['defender','defend','',{sc:'ie'}],
+['resolver','solve','',{g:'to solve, to resolve',sc:'ue'}],
+['morder','bite','bit',{sc:'ue'}],
+['mover','move','',{g:'to move (something)',sc:'ue'}],
+['valer','be worth','',{yo:'valgo',f:'valdr'}],
+['deshacer','undo','undid',{yo:'deshago',ps:'deshic',f:'deshar'}],
+['contener','contain','',{yo:'contengo',sc:'ie',ps:'contuv',f:'contendr'}],
+['detener','stop','stopped',{g:'to stop, to arrest',yo:'detengo',sc:'ie',ps:'detuv',f:'detendr'}],
+['convencer','convince','',{yo:'convenzo'}],
+['merecer','deserve','',{yo:'merezco'}],
+['agradecer','thank','',{g:'to thank, to be grateful for',yo:'agradezco'}],
+['obedecer','obey','',{yo:'obedezco'}],
+['crecer','grow','grew',{yo:'crezco'}],
+['desaparecer','disappear','',{yo:'desaparezco'}],
+['pertenecer','belong','',{yo:'pertenezco'}],
+['traducir','translate','',{yo:'traduzco',ps:'traduj'}],
+['reducir','reduce','',{yo:'reduzco',ps:'reduj'}],
+['atraer','attract','',{yo:'atraigo',ps:'atraj'}],
+['proponer','propose','',{yo:'propongo',ps:'propus',f:'propondr'}],
+['añadir','add','',{}],
+['cubrir','cover','',{}],
+['descubrir','discover','',{}],
+['describir','describe','',{}],
+['discutir','argue','',{g:'to argue, to discuss'}],
+['sufrir','suffer','',{}],
+['dividir','divide','',{}],
+['insistir','insist','',{}],
+['asistir','attend','',{g:'to attend (a class, an event)'}],
+['imprimir','print','',{}],
+['interrumpir','interrupt','',{}],
+['admitir','admit','admitted',{}],
+['sobrevivir','survive','',{}],
+['ocurrir','happen','',{g:'to happen, to occur'}],
+['mentir','lie','lied',{g:'to lie (tell lies)',sc:'ie'}],
+['medir','measure','',{sc:'i'}],
+['elegir','choose','chose',{g:'to choose, to elect',yo:'elijo',ym:1,sc:'i'}],
+['corregir','correct','',{yo:'corrijo',ym:1,sc:'i'}],
+['competir','compete','',{sc:'i'}],
+['impedir','prevent','',{sc:'i'}],
+['advertir','warn','',{sc:'ie'}],
+['hervir','boil','',{sc:'ie'}],
+['sugerir','suggest','',{sc:'ie'}],
+['exigir','demand','',{yo:'exijo'}],
+['levantarse','get up','got up',{}],
+['despertarse','wake up','woke up',{sc:'ie'}],
+['acostarse','go to bed','went to bed',{sc:'ue'}],
+['ducharse','take a shower','took a shower',{}],
+['bañarse','take a bath','took a bath',{}],
+['lavarse','wash','',{g:'to wash (yourself, your hands...)'}],
+['cepillarse','brush','',{g:'to brush (your teeth, your hair)'}],
+['vestirse','get dressed','got dressed',{sc:'i'}],
+['peinarse','comb','',{g:'to comb your hair'}],
+['afeitarse','shave','',{}],
+['maquillarse','put on makeup','put on makeup',{}],
+['sentarse','sit down','sat down',{sc:'ie'}],
+['llamarse','be called','',{g:'to be called, to be named'}],
+['irse','leave','left',{g:'to leave, to go away',o:{pres:['voy','vas','va','vamos','vais','van'],pret:['fui','fuiste','fue','fuimos','fuisteis','fueron'],impf:['iba','ibas','iba','íbamos','ibais','iban'],subj:['vaya','vayas','vaya','vayamos','vayáis','vayan']}}],
+['quedarse','stay','',{g:'to stay (somewhere)'}],
+['sentirse','feel','felt',{g:'to feel (a certain way)',sc:'ie'}],
+['ponerse','put on','put on',{g:'to put on (clothes); to become (+ adjective)',yo:'pongo',ps:'pus',f:'pondr'}],
+['dormirse','fall asleep','fell asleep',{sc:'ue'}],
+['casarse','get married','got married',{}],
+['enojarse','get angry','got angry',{}],
+['preocuparse','worry','',{g:'to worry, to be worried'}],
+['divertirse','have fun','had fun',{sc:'ie'}],
+['relajarse','relax','',{}],
+['quejarse','complain','',{}],
+['acordarse','remember','',{g:'to remember (acordarse de)',sc:'ue'}],
+['olvidarse','forget','forgot',{g:'to forget (olvidarse de)'}],
+['enamorarse','fall in love','fell in love',{g:'to fall in love (enamorarse de)'}],
+['mudarse','move','',{g:'to move (house)'}],
+['equivocarse','make a mistake','made a mistake',{g:'to make a mistake, to be wrong'}],
+['cansarse','get tired','got tired',{}],
+['aburrirse','get bored','got bored',{}],
+['arrepentirse','regret','regretted',{g:'to regret (arrepentirse de)',sc:'ie'}],
+['atreverse','dare','',{}],
+['parecerse','look like','looked like',{g:'to look like, to resemble (parecerse a)',yo:'parezco'}],
+['encontrarse','meet up','met up',{g:'to meet up; to be (located); to feel',sc:'ue'}]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VERBS=RAW.map((r,k)=>Object.assign({i:r[0],e:r[1],ep:r[2],k,r:/se$/.test(r[0])?1:0},r[3]));
+const VB=Object.fromEntries(VERBS.map(v=>[v.i,v]));
+
+/* ---------- conjugation engine ---------- */
+const TENSES=['pres','pret','impf','fut','cond','subj'];
+const TN={pres:'Present',pret:'Preterite',impf:'Imperfect',fut:'Future',cond:'Conditional',subj:'Present subjunctive'};
+const PR=['yo','tú','él / ella / usted','nosotros','vosotros','ellos / ellas / ustedes'];
+const PRS=['yo','tú','él/ella','nosotros','vosotros','ellos'];
+const END={
+ pres:{ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']},
+ pret:{ar:['é','aste','ó','amos','asteis','aron'],er:['í','iste','ió','imos','isteis','ieron']},
+ impf:{ar:['aba','abas','aba','ábamos','abais','aban'],er:['ía','ías','ía','íamos','íais','ían']},
+ fut:['é','ás','á','emos','éis','án'],cond:['ía','ías','ía','íamos','íais','ían'],
+ subj:{ar:['e','es','e','emos','éis','en'],er:['a','as','a','amos','áis','an']}};
+const STRONG=['e','iste','o','imos','isteis','ieron'];
+const VOWELY=['í','íste','yó','ímos','ísteis','yeron'];
+const deacc=s=>s.normalize('NFD').replace(/́/g,'').normalize('NFC');
+const bare=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const inf=v=>deacc(v.r?v.i.slice(0,-2):v.i);
+const baseInf=v=>v.r?v.i.slice(0,-2):v.i;
+const cls=v=>inf(v).slice(-2);
+const stm=v=>inf(v).slice(0,-2);
+const lastRep=(s,a,b)=>{const k=s.lastIndexOf(a);return k<0?s:s.slice(0,k)+b+s.slice(k+a.length)};
+const scStem=(s,sc)=>sc==='ie'?lastRep(s,'e','ie'):sc==='ue'?lastRep(s,'o','ue'):sc==='i'?lastRep(s,'e','i'):sc==='uue'?lastRep(s,'u','ue'):s;
+const weakIr=(s,sc)=>sc==='ue'?lastRep(s,'o','u'):lastRep(s,'e','i');
+const soft=s=>s.replace(/c$/,'qu').replace(/g$/,'gu').replace(/z$/,'c');
+const SCN={ie:'e→ie',ue:'o→ue',i:'e→i',uue:'u→ue'};
+const BOOT=[0,1,2,5];
+const mk=(s,e,irr,n)=>({f:s+e,s,e,irr:!!irr,n});
+
+function conjB(v,t,p){
+ const c=cls(v),st=stm(v),o=v.o||{};
+ if(o[t]){const f=o[t][p];return {f,s:f,e:'',irr:true,whole:true,n:v.on||OVN[t]}}
+ if(t==='pres'){
+  if(p===0&&v.yo){const y=v.yo;return y.endsWith('o')?mk(y.slice(0,-1),'o',1,'Irregular yo form: '+y+'. The other persons follow their own pattern.'):{f:y,s:y,e:'',irr:true,whole:true,n:'Irregular yo form: '+y+'.'}}
+  if(v.sc&&BOOT.includes(p))return mk(scStem(st,v.sc),END.pres[c][p],1,'Stem change '+SCN[v.sc]+' inside the "boot" (yo, tú, él, ellos).');
+  if(v.sc)return mk(st,END.pres[c][p],0,'Nosotros and vosotros sit outside the boot, so no stem change.');
+  return mk(st,END.pres[c][p],0,'Regular: stem '+st+'- plus the -'+c+' ending.');
+ }
+ if(t==='pret'){
+  if(v.ps){let s=v.ps,e=STRONG[p];if(p===5&&s.endsWith('j'))e='eron';if(s.endsWith('hic')&&p===2)s=s.slice(0,-1)+'z';
+   return mk(s,e,1,'Irregular stem '+v.ps+'- with the unaccented endings -e, -iste, -o, -imos, -isteis, -'+(v.ps.endsWith('j')?'eron':'ieron')+'.'+(s.endsWith('hiz')?' Note the spelling: c→z in '+s+'o.':''))}
+  if(c==='ar'){if(p===0&&/[cgz]$/.test(st))return mk(soft(st),'é',1,'Spelling change in yo ('+st+'→'+soft(st)+') to keep the same sound before é.');
+   return mk(st,END.pret.ar[p],0,'Regular -ar preterite: stem + '+END.pret.ar[p]+'.')}
+  if(/[aeo]$/.test(st))return mk(st,VOWELY[p],1,'Stem ends in a vowel: the i of the ending becomes y in él and ellos, and takes an accent elsewhere.');
+  if(c==='ir'&&v.sc&&(p===2||p===5))return mk(weakIr(st,v.sc),END.pret.er[p],1,'-ir stem changer: '+(v.sc==='ue'?'o→u':'e→i')+' in él and ellos only.');
+  return mk(st,END.pret.er[p],0,'Regular -er/-ir preterite: stem + '+END.pret.er[p]+'.');
+ }
+ if(t==='impf')return mk(st,END.impf[c==='ar'?'ar':'er'][p],0,'Imperfect: stem + -'+(c==='ar'?'aba':'ía')+' endings.');
+ if(t==='fut'||t==='cond'){const s=v.f||inf(v);return mk(s,END[t][p],!!v.f,v.f?'Irregular stem '+v.f+'- (the same stem works for future and conditional).':'Whole infinitive + '+END[t][p]+'.')}
+ if(t==='subj'){
+  const y=conjB(v,'pres',0).f,ys=y.slice(0,-1);
+  let s=ys,n='From the yo form '+y+': drop -o, add the opposite-vowel ending.',irr=!!(v.yo||v.sc||(v.o&&v.o.pres));
+  if((p===3||p===4)&&!v.yo&&v.sc){s=c==='ir'?weakIr(st,v.sc):st;n=c==='ir'?'-ir stem changer: nosotros/vosotros take '+(v.sc==='ue'?'o→u':'e→i')+'.':'Nosotros/vosotros: outside the boot, no stem change.'}
+  if(c==='ar'&&/[cgz]$/.test(s)){s=soft(s);irr=true;n+=' Spelling keeps the sound: '+s+'e.'}
+  return mk(s,END.subj[c==='ar'?'ar':'er'][p],irr,n);
+ }
+}
+const OVN={pres:'Fully irregular in the present: learn this one by heart.',pret:'Irregular preterite: learn this one by heart.',impf:'One of only three irregular imperfects (ser, ir, ver).',subj:'One of the six irregular subjunctives (dar, ir, ser, haber, estar, saber).'};
+const RP=['me','te','se','nos','os','se'];
+function conj(v,t,p){const x=conjB(v,t,p);return v.r?Object.assign({},x,{f:RP[p]+' '+x.f,rp:RP[p]}):x}
+const regular=(v,t,p)=>conj({i:v.i,r:v.r},t,p).f;
+
+/* english cue */
+const PEN=['I','you','he/she','we','you all','they'];
+const s3=w=>{const [a,...r]=w.split(' ');let f=a==='have'?'has':a==='do'?'does':a==='go'?'goes':/(s|sh|ch|x|z|o)$/.test(a)?a+'es':/[^aeiou]y$/.test(a)?a.slice(0,-1)+'ies':a+'s';return [f,...r].join(' ')};
+const pastOf=w=>{const [a,...r]=w.split(' ');const f=/e$/.test(a)?a+'d':/[^aeiou]y$/.test(a)?a.slice(0,-1)+'ied':a+'ed';return [f,...r].join(' ')};
+function eng(v,t,p){
+ const pr=PEN[p];
+ if(v.e==='be'||v.e.startsWith('be ')){const rest=v.e.slice(2);const am=['am','are','is','are','are','are'][p],was=['was','were','was','were','were','were'][p];
+  const m={pres:am,pret:was,impf:'used to be',fut:'will be',cond:'would be',subj:am}[t];return (t==='subj'?'(that) ':'')+pr+' '+m+rest}
+ const pres=p===2?s3(v.e):v.e;
+ const m={pres,pret:v.ep||pastOf(v.e),impf:'used to '+v.e,fut:'will '+v.e,cond:'would '+v.e,subj:pres}[t];
+ return (t==='subj'?'(that) ':'')+pr+' '+m;
+}
+const gloss=v=>v.g||'to '+v.e;
+const tile=(r,x)=>`<span class="f${x?' x':''}">${r.rp?`<i>${r.rp}</i>`:''}<b>${r.s}</b>${r.whole?'':`<u>${r.e}</u>`}</span>`;
+const tileF=r=>tile(r,r.irr);
+
+/* ---------- sentence drills ---------- */
+const CTX={
+pi:[
+{s:'Ayer yo ___ al cine.',v:'ir',p:0,a:'pret',en:'Yesterday I went to the movies.',w:'"Ayer" pins the action to a finished moment: preterite.'},
+{s:'Cuando era niño, yo ___ al parque todos los días.',v:'ir',p:0,a:'impf',en:'When I was a kid, I used to go to the park every day.',w:'"Todos los días" in childhood is a habit: imperfect ("used to").'},
+{s:'Mi abuela ___ muy simpática.',v:'ser',p:2,a:'impf',en:'My grandmother was very kind.',w:'Describing what someone was like is background description: imperfect.'},
+{s:'Anoche nosotros ___ pizza.',v:'comer',p:3,a:'pret',en:'Last night we ate pizza.',w:'"Anoche" is one finished event: preterite.'},
+{s:'___ las tres de la tarde.',v:'ser',p:5,a:'impf',en:'It was three in the afternoon.',w:'Telling time in the past always uses the imperfect.'},
+{s:'Yo ___ la tele cuando mi madre llamó.',v:'mirar',p:0,a:'impf',en:'I was watching TV when my mother called.',w:'An action in progress that gets interrupted is the background: imperfect.'},
+{s:'Yo miraba la tele cuando mi madre ___.',v:'llamar',p:2,a:'pret',en:'I was watching TV when my mother called.',w:'The interruption is a single completed action: preterite.'},
+{s:'El año pasado ellos ___ a México.',v:'viajar',p:5,a:'pret',en:'Last year they traveled to Mexico.',w:'A completed trip in a closed time frame: preterite.'},
+{s:'De niños, mis hermanos y yo ___ al fútbol cada sábado.',v:'jugar',p:3,a:'impf',en:'As kids, my siblings and I used to play soccer every Saturday.',w:'"Cada sábado" signals a repeated habit: imperfect.'},
+{s:'En 2015 ella ___ veinte años.',v:'tener',p:2,a:'impf',en:'In 2015 she was twenty years old.',w:'Age in the past is description: imperfect.'},
+{s:'Esta mañana yo ___ tres cafés.',v:'tomar',p:0,a:'pret',en:'This morning I had three coffees.',w:'A counted number of times is a completed whole: preterite.'},
+{s:'Mientras yo ___, mi hermano cocinaba.',v:'estudiar',p:0,a:'impf',en:'While I was studying, my brother was cooking.',w:'"Mientras" sets up two ongoing actions side by side: imperfect.'},
+{s:'De repente, ella ___ la puerta.',v:'abrir',p:2,a:'pret',en:'Suddenly, she opened the door.',w:'"De repente" marks a sudden, single event: preterite.'},
+{s:'Nosotros siempre ___ en la playa en verano.',v:'descansar',p:3,a:'impf',en:'We always used to rest at the beach in summer.',w:'"Siempre" for a past routine: imperfect.'},
+{s:'___ sol y no había nubes.',v:'hacer',p:2,a:'impf',en:'It was sunny and there were no clouds.',w:'Weather as scene-setting is background: imperfect.'},
+{s:'Ayer yo no ___ a clase porque estaba enfermo.',v:'ir',p:0,a:'pret',en:'Yesterday I did not go to class because I was sick.',w:'Not going to class yesterday is a specific event: preterite.'},
+{s:'Ayer no fui a clase porque ___ enfermo.',v:'estar',p:0,a:'impf',en:'Yesterday I did not go to class because I was sick.',w:'A physical state explaining the event is background: imperfect.'},
+{s:'Ellos ___ en Madrid durante cinco años.',v:'vivir',p:5,a:'pret',en:'They lived in Madrid for five years.',w:'A defined, closed period ("durante cinco años", now over) is seen as a whole: preterite.'},
+{s:'Antes, mi padre ___ mucho.',v:'trabajar',p:2,a:'impf',en:'My father used to work a lot.',w:'"Antes" means "back then": imperfect for what used to be true.'},
+{s:'En 2010 yo ___ a mi esposa.',v:'conocer',p:0,a:'pret',en:'In 2010 I met my wife.',w:'Conocer in the preterite means "met" for the first time: a single event.'},
+{s:'Yo ya ___ a su hermano; éramos amigos.',v:'conocer',p:0,a:'impf',en:'I already knew his brother; we were friends.',w:'Conocer in the imperfect means "knew", an ongoing state.'},
+{s:'¿Qué ___ tú el fin de semana pasado?',v:'hacer',p:1,a:'pret',en:'What did you do last weekend?',w:'"El fin de semana pasado" is a finished, bounded time: preterite.'},
+{s:'Mi casa ___ grande y tenía un jardín.',v:'ser',p:2,a:'impf',en:'My house was big and had a garden.',w:'Describing a place: imperfect.'},
+{s:'El concierto ___ a las ocho y terminó a las once.',v:'empezar',p:2,a:'pret',en:'The concert began at eight and ended at eleven.',w:'A start point in a sequence of events: preterite.'}],
+rf:[
+{s:'Yo ___ el coche los sábados.',v:'lavarse',p:0,a:'n',en:'I wash the car on Saturdays.',w:'You wash something else (the car), so there is no reflexive pronoun.'},
+{s:'Yo ___ las manos antes de comer.',v:'lavarse',p:0,a:'r',en:'I wash my hands before eating.',w:'You wash part of yourself, so the action comes back to you. Spanish says las manos, not mis manos.'},
+{s:'¿Cómo ___ tú?',v:'llamarse',p:1,a:'r',en:'What\'s your name?',w:'Llamarse literally means "to call yourself": te llamas.'},
+{s:'Yo ___ a mi madre todos los domingos.',v:'llamarse',p:0,a:'n',en:'I call my mother every Sunday.',w:'Llamar a alguien = to call someone else.'},
+{s:'Mi hijo ___ a las siete.',v:'despertarse',p:2,a:'r',en:'My son wakes up at seven.',w:'He wakes himself up: despertarse.'},
+{s:'Yo ___ a mi hijo a las siete.',v:'despertarse',p:0,a:'n',en:'I wake my son up at seven.',w:'You wake someone else: despertar, no se.'},
+{s:'Nosotros ___ en un hotel cerca de la playa.',v:'quedarse',p:3,a:'r',en:'We are staying at a hotel near the beach.',w:'Quedarse = to stay somewhere.'},
+{s:'Ya es tarde. Yo ___ ahora.',v:'irse',p:0,a:'r',en:'It\'s late. I\'m leaving now.',w:'Irse = to leave, to go away. Plain ir needs a destination.'},
+{s:'Yo ___ al supermercado.',v:'irse',p:0,a:'n',en:'I\'m going to the supermarket.',w:'Ir a + place: going somewhere. No reflexive needed.'},
+{s:'Ella ___ el abrigo porque hace frío.',v:'ponerse',p:2,a:'r',en:'She puts on her coat because it\'s cold.',w:'Ponerse + clothes = to put them on yourself.'},
+{s:'Ella ___ las llaves en la mesa.',v:'ponerse',p:2,a:'n',en:'She puts the keys on the table.',w:'Poner algo = to put something somewhere.'},
+{s:'Él ___ muy nervioso antes de los exámenes.',v:'ponerse',p:2,a:'r',en:'He gets very nervous before exams.',w:'Ponerse + adjective = to become or get (a feeling or state).'},
+{s:'Los niños ___ ocho horas cada noche.',v:'dormirse',p:5,a:'n',en:'The kids sleep eight hours every night.',w:'Dormir = to sleep, for a stretch of time.'},
+{s:'Mi padre siempre ___ en el sofá viendo la tele.',v:'dormirse',p:2,a:'r',en:'My father always falls asleep on the sofa watching TV.',w:'Dormirse = to fall asleep, the moment you drop off.'},
+{s:'Hoy yo ___ muy cansado.',v:'sentirse',p:0,a:'r',en:'Today I feel very tired.',w:'Sentirse + adjective or adverb = to feel a certain way.'},
+{s:'Yo ___ mucho dolor en la espalda.',v:'sentirse',p:0,a:'n',en:'I feel a lot of pain in my back.',w:'Sentir + noun = to feel something (pain, cold, love).'},
+{s:'Ana y Luis ___ el año pasado.',v:'casarse',p:5,t:'pret',a:'r',en:'Ana and Luis got married last year.',w:'Casarse = to get married. Preterite, because it happened once, last year.'},
+{s:'La madre ___ a los niños para la fiesta.',v:'vestirse',p:2,a:'n',en:'The mother dresses the kids for the party.',w:'Vestir a alguien = to dress someone else.'},
+{s:'Los niños ya ___ solos.',v:'vestirse',p:5,a:'r',en:'The kids already get dressed by themselves.',w:'Vestirse = to get dressed yourself.'},
+{s:'¿A qué hora ___ ustedes?',v:'acostarse',p:5,a:'r',en:'What time do you all go to bed?',w:'Acostarse = to go to bed (literally, to lay yourself down).'},
+{s:'Yo ___ en la silla.',v:'sentarse',p:0,a:'r',en:'I sit down on the chair.',w:'Sentarse = to sit down (to seat yourself). Careful: me siento also means "I feel" (sentirse).'},
+{s:'Yo no ___ de su nombre.',v:'acordarse',p:0,a:'r',en:'I don\'t remember his name.',w:'Acordarse de = to remember. Recordar means the same but takes no se and no de.'},
+{s:'Tú ___ demasiado.',v:'preocuparse',p:1,a:'r',en:'You worry too much.',w:'Preocuparse = to worry (yourself).'},
+{s:'El examen ___ a los estudiantes.',v:'preocuparse',p:2,a:'n',en:'The exam worries the students.',w:'Preocupar a alguien = to worry someone else: the exam does the worrying.'}],
+si:[
+{s:'Creo que ella ___ razón.',v:'tener',p:2,a:'pres',en:'I think she is right.',w:'"Creo que" states what you believe is true, so it takes the indicative. This is the classic trap.'},
+{s:'No creo que ella ___ razón.',v:'tener',p:2,a:'subj',en:'I don\'t think she is right.',w:'"No creo que" expresses doubt: subjunctive.'},
+{s:'Quiero que tú ___ conmigo.',v:'venir',p:1,a:'subj',en:'I want you to come with me.',w:'A wish about someone else (quiero que + new subject): subjunctive.'},
+{s:'Es importante que nosotros ___ temprano.',v:'llegar',p:3,a:'subj',en:'It is important that we arrive early.',w:'Impersonal opinion (es importante que): subjunctive.'},
+{s:'Es verdad que él ___ mucho.',v:'trabajar',p:2,a:'pres',en:'It is true that he works a lot.',w:'"Es verdad que" states a fact: indicative.'},
+{s:'Ojalá que ___ buen tiempo mañana.',v:'hacer',p:2,a:'subj',en:'Hopefully the weather will be nice tomorrow.',w:'Ojalá always takes the subjunctive.'},
+{s:'Me alegra que ustedes ___ aquí.',v:'estar',p:5,a:'subj',en:'I\'m glad you all are here.',w:'An emotion about something (me alegra que): subjunctive.'},
+{s:'Sé que tú ___ la verdad.',v:'decir',p:1,a:'pres',en:'I know you are telling the truth.',w:'"Sé que" is knowledge, a fact in your mind: indicative.'},
+{s:'Dudo que ellos ___ a tiempo.',v:'llegar',p:5,a:'subj',en:'I doubt they will arrive on time.',w:'"Dudo que" is doubt: subjunctive.'},
+{s:'Pienso que el examen ___ fácil.',v:'ser',p:2,a:'pres',en:'I think the exam is easy.',w:'"Pienso que", like "creo que", states a belief: indicative.'},
+{s:'No pienso que el examen ___ fácil.',v:'ser',p:2,a:'subj',en:'I don\'t think the exam is easy.',w:'Negated belief becomes doubt: subjunctive.'},
+{s:'Te recomiendo que ___ más agua.',v:'beber',p:1,a:'subj',en:'I recommend that you drink more water.',w:'A recommendation: subjunctive.'},
+{s:'Mi madre quiere que yo ___ la cama.',v:'hacer',p:0,a:'subj',en:'My mother wants me to make the bed.',w:'Her wish about me (two different subjects): subjunctive.'},
+{s:'Cuando ___ a casa, te llamo.',v:'llegar',p:0,a:'subj',en:'When I get home, I\'ll call you.',w:'"Cuando" about the future (it hasn\'t happened yet): subjunctive.'},
+{s:'Siempre te llamo cuando ___ a casa.',v:'llegar',p:0,a:'pres',en:'I always call you when I get home.',w:'"Cuando" about a habit that really happens: indicative.'},
+{s:'Es posible que nosotros ___ tarde.',v:'salir',p:3,a:'subj',en:'It\'s possible that we will leave late.',w:'Possibility is uncertain: subjunctive.'},
+{s:'Es obvio que tú ___ cansado.',v:'estar',p:1,a:'pres',en:'It\'s obvious that you are tired.',w:'"Es obvio que" is certainty: indicative.'},
+{s:'Necesito que tú me ___.',v:'ayudar',p:1,a:'subj',en:'I need you to help me.',w:'A need or request directed at someone else: subjunctive.'},
+{s:'Busco a alguien que ___ chino.',v:'hablar',p:2,a:'subj',en:'I\'m looking for someone who speaks Chinese.',w:'You don\'t know if such a person exists yet: subjunctive.'},
+{s:'Tengo un amigo que ___ chino.',v:'hablar',p:2,a:'pres',en:'I have a friend who speaks Chinese.',w:'This person definitely exists: indicative.'},
+{s:'Espero que ustedes ___ bien.',v:'estar',p:5,a:'subj',en:'I hope you all are well.',w:'"Espero que" is a hope/wish: subjunctive.'},
+{s:'Te lo explico otra vez para que lo ___.',v:'entender',p:1,a:'subj',en:'I\'ll explain it again so that you understand it.',w:'"Para que" always takes the subjunctive.'},
+{s:'Estoy seguro de que ella ___ mañana.',v:'venir',p:2,a:'pres',en:'I\'m sure she\'s coming tomorrow.',w:'"Estoy seguro de que" is certainty: indicative.'},
+{s:'Me molesta que tú no ___ la tarea.',v:'hacer',p:1,a:'subj',en:'It bothers me that you don\'t do the homework.',w:'An emotional reaction (me molesta que): subjunctive.'},
+{s:'Es mejor que ellos ___ la verdad.',v:'saber',p:5,a:'subj',en:'It\'s better that they know the truth.',w:'Impersonal opinion (es mejor que): subjunctive.'},
+{s:'Te pido que ___ la puerta.',v:'cerrar',p:1,a:'subj',en:'I\'m asking you to close the door.',w:'A request (te pido que): subjunctive.'}]};
+
+
+const WORDS=[
+['el ayuntamiento','town hall','noun, m.','El ayuntamiento está en la plaza mayor.','The town hall is on the main square.'],
+['aprovechar','to make the most of','verb','Quiero aprovechar el buen tiempo para ir a la playa.','I want to make the most of the good weather to go to the beach.'],
+['la cita','appointment, date','noun, f.','Tengo una cita con el médico a las diez.','I have a doctor\'s appointment at ten.'],
+['sin embargo','however','connector','Es caro; sin embargo, vale la pena.','It\'s expensive; however, it\'s worth it.'],
+['el sueldo','salary','noun, m.','Mi sueldo no es muy alto, pero me gusta el trabajo.','My salary isn\'t very high, but I like the job.'],
+['cansado','tired','adjective','Estoy muy cansado después del viaje.','I\'m very tired after the trip.'],
+['la sobremesa','time chatting at the table after a meal','noun, f.','En España, la sobremesa puede durar horas.','In Spain, chatting after a meal can last for hours.'],
+['de repente','suddenly','adverb','De repente empezó a llover.','Suddenly it started to rain.'],
+['el paraguas','umbrella','noun, m.','No olvides el paraguas, va a llover.','Don\'t forget the umbrella, it\'s going to rain.'],
+['quedar','to meet up, to arrange to meet','verb','¿Quedamos el viernes para tomar algo?','Shall we meet up on Friday for a drink?'],
+['la vivienda','housing, home','noun, f.','Encontrar vivienda en Madrid es difícil.','Finding housing in Madrid is hard.'],
+['pronto','soon','adverb','Te llamo pronto.','I\'ll call you soon.'],
+['el recuerdo','memory, souvenir','noun, m.','Tengo buenos recuerdos de mi infancia.','I have good memories of my childhood.'],
+['agradable','pleasant, nice','adjective','Fue una tarde muy agradable.','It was a very pleasant afternoon.'],
+['la entrada','ticket, entrance','noun, f.','Compré dos entradas para el concierto.','I bought two tickets for the concert.'],
+['por lo tanto','therefore','connector','No estudió; por lo tanto, suspendió.','He didn\'t study; therefore, he failed.'],
+['el atasco','traffic jam','noun, m.','Llegué tarde por un atasco en la autopista.','I arrived late because of a traffic jam on the highway.'],
+['disfrutar','to enjoy','verb','Disfrutamos mucho de las vacaciones.','We really enjoyed the holidays.'],
+['la queja','complaint','noun, f.','El cliente presentó una queja.','The customer made a complaint.'],
+['todavía','still, yet','adverb','Todavía no he terminado.','I still haven\'t finished.'],
+['el barrio','neighborhood','noun, m.','Vivo en un barrio tranquilo.','I live in a quiet neighborhood.'],
+['tímido','shy','adjective','Mi hermano es un poco tímido.','My brother is a bit shy.'],
+['la herramienta','tool','noun, f.','Necesito una herramienta para arreglar la bici.','I need a tool to fix the bike.'],
+['echar de menos','to miss (someone, something)','phrase','Echo de menos a mi familia.','I miss my family.'],
+['el ruido','noise','noun, m.','Hay mucho ruido en la calle.','There\'s a lot of noise in the street.'],
+['a menudo','often','adverb','Vamos a menudo al cine.','We often go to the movies.'],
+['la factura','bill, invoice','noun, f.','¿Ya pagaste la factura de la luz?','Did you already pay the electricity bill?'],
+['peligroso','dangerous','adjective','Es peligroso nadar aquí.','It\'s dangerous to swim here.'],
+['el ordenador','computer (Spain)','noun, m.','Mi ordenador es muy lento.','My computer is very slow.'],
+['tener ganas de','to feel like (doing)','phrase','Tengo ganas de comer pizza.','I feel like eating pizza.'],
+['la cola','line, queue','noun, f.','Había una cola enorme en el banco.','There was a huge line at the bank.'],
+['aunque','although, even if','connector','Aunque llueva, iremos.','Even if it rains, we\'ll go.'],
+['el plato','dish, plate','noun, m.','La paella es mi plato favorito.','Paella is my favorite dish.'],
+['lleno','full','adjective','El tren iba lleno de gente.','The train was full of people.'],
+['la medida','measure, size','noun, f.','El gobierno tomó nuevas medidas.','The government took new measures.'],
+['acabar de','to have just (done)','phrase','Acabo de llegar a casa.','I\'ve just got home.'],
+['el ambiente','atmosphere','noun, m.','El bar tiene muy buen ambiente.','The bar has a really good atmosphere.'],
+['casi','almost','adverb','Casi pierdo el autobús.','I almost missed the bus.'],
+['la madrugada','early morning, small hours','noun, f.','Volvimos a casa de madrugada.','We came home in the small hours.'],
+['débil','weak','adjective','Me siento débil después de la gripe.','I feel weak after the flu.'],
+['el éxito','success','noun, m.','La fiesta fue un éxito.','The party was a success.'],
+['soler','to usually (do)','verb','Suelo desayunar a las ocho.','I usually have breakfast at eight.'],
+['la carrera','degree, career, race','noun, f.','Estudió la carrera de Derecho.','She studied for a law degree.'],
+['en cuanto','as soon as','connector','En cuanto llegue, te aviso.','As soon as I arrive, I\'ll let you know.'],
+['el billete','ticket (travel), banknote','noun, m.','Compré un billete de ida y vuelta.','I bought a round-trip ticket.'],
+['sano','healthy','adjective','Intento llevar una vida sana.','I try to lead a healthy life.'],
+['la oferta','offer, deal','noun, f.','Hay una oferta de dos por uno.','There\'s a two-for-one deal.'],
+['enseguida','right away','adverb','Vuelvo enseguida.','I\'ll be right back.'],
+['el estómago','stomach','noun, m.','Me duele el estómago.','My stomach hurts.'],
+['darse cuenta','to realize','phrase','No me di cuenta de la hora.','I didn\'t realize what time it was.'],
+['la mudanza','move (house)','noun, f.','La mudanza fue agotadora.','The move was exhausting.'],
+['amable','kind, friendly','adjective','La recepcionista fue muy amable.','The receptionist was very kind.'],
+['el consejo','piece of advice','noun, m.','Te doy un consejo: duerme más.','Here\'s some advice: sleep more.'],
+['además','besides, in addition','connector','Es barato y, además, está cerca.','It\'s cheap and, besides, it\'s close.'],
+['la temporada','season (period)','noun, f.','Es temporada alta en la costa.','It\'s high season on the coast.'],
+['juntos','together','adjective','Vamos juntos al concierto.','We\'re going to the concert together.'],
+['el horario','schedule, opening hours','noun, m.','¿Cuál es el horario de la biblioteca?','What are the library\'s opening hours?'],
+['ahorrar','to save (money)','verb','Estoy ahorrando para un coche.','I\'m saving for a car.'],
+['la sensación','feeling','noun, f.','Tengo la sensación de que va a pasar algo.','I have a feeling something is going to happen.'],
+['raro','strange, weird','adjective','Qué raro, no contesta.','How strange, he isn\'t answering.'],
+['el sabor','flavor, taste','noun, m.','Este helado tiene sabor a fresa.','This ice cream tastes of strawberry.'],
+['a pesar de','despite','connector','Salimos a pesar de la lluvia.','We went out despite the rain.'],
+['la luz','light, electricity','noun, f.','Apaga la luz, por favor.','Turn off the light, please.'],
+['orgulloso','proud','adjective','Estoy orgulloso de ti.','I\'m proud of you.'],
+['el camarero','waiter','noun, m.','El camarero nos trajo la carta.','The waiter brought us the menu.'],
+['lograr','to achieve, to manage to','verb','Por fin logré aprobar el examen.','I finally managed to pass the exam.'],
+['la meta','goal','noun, f.','Mi meta es hablar español con fluidez.','My goal is to speak Spanish fluently.'],
+['apenas','hardly, barely','adverb','Apenas dormí anoche.','I barely slept last night.'],
+['el pañuelo','tissue, scarf','noun, m.','¿Tienes un pañuelo?','Do you have a tissue?'],
+['despistado','absent-minded','adjective','Soy muy despistado, siempre pierdo las llaves.','I\'m very absent-minded, I always lose my keys.'],
+['la propina','tip (money)','noun, f.','Dejamos una propina para el camarero.','We left a tip for the waiter.'],
+['hacer falta','to be needed','phrase','No hace falta traer nada.','There\'s no need to bring anything.'],
+['el sitio','place, spot','noun, m.','Conozco un sitio muy bonito para cenar.','I know a really nice place for dinner.'],
+['mientras tanto','meanwhile','connector','Yo cocino; mientras tanto, tú pones la mesa.','I\'ll cook; meanwhile, you set the table.'],
+['la tienda','shop, tent','noun, f.','La tienda cierra a las nueve.','The shop closes at nine.'],
+['ruidoso','noisy','adjective','Los vecinos son muy ruidosos.','The neighbors are very noisy.'],
+['el viaje','trip, journey','noun, m.','¡Buen viaje!','Have a good trip!'],
+['probar','to try, to taste','verb','¿Quieres probar la sopa?','Do you want to taste the soup?'],
+['la costumbre','custom, habit','noun, f.','Tengo la costumbre de leer antes de dormir.','I\'m in the habit of reading before bed.'],
+['de vez en cuando','from time to time','adverb','Voy al gimnasio de vez en cuando.','I go to the gym from time to time.'],
+['el dolor','pain','noun, m.','Tengo dolor de cabeza.','I have a headache.'],
+['caro','expensive','adjective','Ese restaurante es demasiado caro.','That restaurant is too expensive.'],
+['la reunión','meeting','noun, f.','La reunión empieza a las nueve.','The meeting starts at nine.'],
+['así que','so (as a result)','connector','Estaba cansado, así que me acosté.','I was tired, so I went to bed.'],
+['el desarrollo','development','noun, m.','El desarrollo de la ciudad ha sido rápido.','The city\'s development has been fast.'],
+['mejorar','to improve','verb','Quiero mejorar mi pronunciación.','I want to improve my pronunciation.'],
+['la semejanza','similarity','noun, f.','Hay muchas semejanzas entre los dos idiomas.','There are many similarities between the two languages.'],
+['seguro','sure, safe','adjective','¿Estás seguro?','Are you sure?'],
+['el asiento','seat','noun, m.','¿Está libre este asiento?','Is this seat free?'],
+['al principio','at first','adverb','Al principio no entendía nada.','At first I didn\'t understand anything.'],
+['la basura','trash, garbage','noun, f.','¿Puedes sacar la basura?','Can you take out the trash?'],
+['valer la pena','to be worth it','phrase','Vale la pena visitar Granada.','It\'s worth visiting Granada.'],
+['el piso','apartment (Spain), floor','noun, m.','Alquilamos un piso en el centro.','We rented an apartment downtown.'],
+['emocionante','exciting','adjective','El partido fue muy emocionante.','The match was very exciting.'],
+['la empresa','company','noun, f.','Trabajo en una empresa de tecnología.','I work at a tech company.'],
+['ya que','since, because','connector','Ya que estás aquí, ayúdame.','Since you\'re here, help me.'],
+['el sueño','dream, sleepiness','noun, m.','Tengo sueño.','I\'m sleepy.'],
+['parecido','similar','adjective','Tu coche es parecido al mío.','Your car is similar to mine.'],
+['la letra','handwriting, lyrics, letter','noun, f.','No entiendo tu letra.','I can\'t read your handwriting.'],
+['cumplir años','to have a birthday','phrase','Mañana cumplo treinta años.','I turn thirty tomorrow.'],
+['el regalo','gift','noun, m.','Gracias por el regalo.','Thanks for the gift.'],
+['por fin','finally, at last','adverb','¡Por fin es viernes!','Finally, it\'s Friday!'],
+['la vista','view, sight','noun, f.','La habitación tiene vistas al mar.','The room has a sea view.'],
+['tranquilo','calm, quiet','adjective','Tranquilo, no pasa nada.','Relax, it\'s fine.'],
+['el ingreso','income, deposit','noun, m.','Sus ingresos han subido este año.','Their income has gone up this year.'],
+['averiguar','to find out','verb','Voy a averiguar a qué hora sale el tren.','I\'m going to find out what time the train leaves.'],
+['la cuenta','bill (restaurant), account','noun, f.','La cuenta, por favor.','The check, please.'],
+['en vez de','instead of','connector','Tomé té en vez de café.','I had tea instead of coffee.'],
+['el oficio','trade, occupation','noun, m.','Mi abuelo aprendió el oficio de carpintero.','My grandfather learned the carpenter\'s trade.'],
+['harto','fed up','adjective','Estoy harto del ruido.','I\'m fed up with the noise.'],
+['la llave','key','noun, f.','No encuentro las llaves.','I can\'t find the keys.'],
+['dejar de','to stop (doing)','phrase','Dejé de fumar hace un año.','I stopped smoking a year ago.'],
+['el maletero','car trunk','noun, m.','Pon las maletas en el maletero.','Put the suitcases in the trunk.'],
+['quizás','maybe','adverb','Quizás vaya mañana.','Maybe I\'ll go tomorrow.'],
+['la tarea','homework, task','noun, f.','Todavía no he hecho la tarea.','I haven\'t done the homework yet.'],
+['gratis','free (no cost)','adjective','La entrada al museo es gratis los domingos.','Entry to the museum is free on Sundays.'],
+['el pasillo','hallway, aisle','noun, m.','El baño está al final del pasillo.','The bathroom is at the end of the hallway.'],
+['compartir','to share','verb','Comparto piso con dos amigos.','I share an apartment with two friends.'],
+['la salud','health','noun, f.','¡Salud!','Cheers! (to your health)'],
+['es decir','that is, I mean','connector','Llego el lunes, es decir, dentro de tres días.','I arrive on Monday, that is, in three days.'],
+['el vecino','neighbor','noun, m.','Mi vecino tiene un perro enorme.','My neighbor has a huge dog.'],
+['preocupado','worried','adjective','Estoy preocupado por el examen.','I\'m worried about the exam.'],
+['la madera','wood','noun, f.','La mesa es de madera.','The table is made of wood.'],
+['ponerse de acuerdo','to agree','phrase','No nos ponemos de acuerdo sobre el plan.','We can\'t agree on the plan.'],
+['el abogado','lawyer','noun, m.','Necesito hablar con un abogado.','I need to talk to a lawyer.'],
+['afuera','outside','adverb','Los niños juegan afuera.','The kids are playing outside.'],
+['la manta','blanket','noun, f.','Hace frío, trae una manta.','It\'s cold, bring a blanket.'],
+['sencillo','simple, easy','adjective','La receta es muy sencilla.','The recipe is very simple.'],
+['el aparcamiento','parking lot','noun, m.','No hay aparcamiento cerca del centro.','There\'s no parking near downtown.'],
+['avisar','to let (someone) know, to warn','verb','Avísame cuando llegues.','Let me know when you arrive.'],
+['la sombra','shade, shadow','noun, f.','Sentémonos a la sombra.','Let\'s sit in the shade.'],
+['sobre todo','above all, especially','connector','Me gusta la fruta, sobre todo las fresas.','I like fruit, especially strawberries.'],
+['el resfriado','cold (illness)','noun, m.','Tengo un resfriado horrible.','I have a terrible cold.'],
+['listo','ready, clever','adjective','¿Estás listo? / Es muy lista.','Are you ready? / She\'s very clever.'],
+['la acera','sidewalk','noun, f.','Camina por la acera.','Walk on the sidewalk.'],
+['tener en cuenta','to keep in mind','phrase','Ten en cuenta que cierran temprano.','Keep in mind that they close early.'],
+['el portátil','laptop','noun, m.','Llevo el portátil a todas partes.','I take my laptop everywhere.'],
+['a lo mejor','maybe, perhaps','adverb','A lo mejor llueve esta tarde.','Maybe it will rain this afternoon.'],
+['la gente','people','noun, f.','La gente aquí es muy simpática.','People here are very friendly.'],
+['el lío','mess, muddle','noun, m.','¡Qué lío! No entiendo nada.','What a mess! I don\'t understand anything.'],
+['madrugar','to get up early','verb','Mañana tengo que madrugar.','Tomorrow I have to get up early.'],
+['la mitad','half','noun, f.','Me comí la mitad de la pizza.','I ate half the pizza.'],
+['por cierto','by the way','connector','Por cierto, ¿viste a Marta?','By the way, did you see Marta?'],
+['el principio','beginning, principle','noun, m.','Al principio del libro hay un mapa.','At the beginning of the book there\'s a map.'],
+['dispuesto','willing','adjective','Estoy dispuesto a ayudarte.','I\'m willing to help you.'],
+['la ventaja','advantage','noun, f.','Vivir cerca del trabajo es una gran ventaja.','Living close to work is a big advantage.'],
+['hacer caso','to pay attention, to listen to','phrase','Nunca me haces caso.','You never listen to me.']
+];
+CTX.w=WORDS;
+/* ---------- units ---------- */
+const presReg=v=>!v.sc&&!v.yo&&!(v.o&&v.o.pres);
+const presStem=v=>v.sc&&(!v.yo||v.ym);
+const pretIrr=v=>{const c=cls(v),s=stm(v);return !!((v.o&&v.o.pret)||v.ps||(c==='ir'&&v.sc)||(c!=='ar'&&/[aeo]$/.test(s))||(c==='ar'&&/[cgz]$/.test(s)))};
+const subjReg=v=>!v.sc&&!v.yo&&!(v.o&&(v.o.subj||v.o.pres));
+const GROUPS=[
+ {k:'pres',n:'Present',d:'What happens now, usually, or is always true.'},
+ {k:'refl',n:'Reflexive verbs',d:'Verbs whose action comes back to the subject: me levanto, te llamas.'},
+ {k:'past',n:'Past',d:'What happened (preterite) and what used to happen (imperfect).'},
+ {k:'fc',n:'Future and conditional',d:'"Will" and "would". One set of stems, used twice.'},
+ {k:'subj',n:'Subjunctive',d:'The mood for wishes, feelings, doubt and opinions.'}];
+const UNITS=[
+{g:'pres',t:'pres',name:'Present: regular verbs',ex:'hablo · comes · vivimos',f:v=>!v.r&&presReg(v),m:['hablar','comer','vivir'],L:`
+<h3>What it means</h3><p>What happens now, what usually happens, or what is true: <i>Hablo español</i> = I speak Spanish, I'm speaking Spanish.</p>
+<h3>How to build it</h3><p>Drop <b>-ar / -er / -ir</b> to get the stem, then add the ending for the person. Stems are blue, endings are gold throughout this site.</p>
+<ul><li>-ar: o, as, a, amos, áis, an</li><li>-er: o, es, e, emos, éis, en</li><li>-ir: same as -er except <b>imos</b> and <b>ís</b></li></ul>
+<div class="note">Say the endings out loud as a chant: <b>o, as, a, amos, an</b>. Then <b>o, es, e, emos, en</b>. Most of Spanish grows from these two lines.</div>
+<h3>Watch for</h3><p>Yo always ends in <b>-o</b>. Él, ella and usted share one form; ellos, ellas and ustedes share another.</p>`},
+{g:'pres',t:'pres',name:'Present: stem-changers',ex:'pienso · vuelves · pide',f:v=>!v.r&&presStem(v),m:['pensar','volver','pedir','jugar'],L:`
+<h3>The idea</h3><p>Some verbs change the vowel in their stem when the stress falls on it. The endings stay perfectly regular.</p>
+<ul><li><b>e→ie</b>: pensar → pienso, querer → quiero, sentir → siento</li><li><b>o→ue</b>: volver → vuelvo, poder → puedo, dormir → duermo</li><li><b>e→i</b> (only -ir verbs): pedir → pido, servir → sirvo, seguir → sigo</li><li><b>u→ue</b>: only jugar → juego</li></ul>
+<h3>The boot</h3><p>Write the six forms in two columns and draw a boot around yo, tú, él (left) and ellos (bottom right). Everything inside the boot changes. <b>Nosotros and vosotros never change</b>: pensamos, volvemos, pedimos.</p>
+<div class="note">You can't predict a stem-changer from its infinitive. Learn the verb together with its change: "pensar (ie)", "volver (ue)".</div>`},
+{g:'pres',t:'pres',name:'Present: irregulars',ex:'tengo · hago · soy · voy',f:v=>!v.r&&!presReg(v)&&!presStem(v),m:['tener','hacer','ser','ir'],L:`
+<h3>Three families</h3>
+<ul><li><b>-go verbs</b>, only yo is odd: tengo, hago, pongo, salgo, digo, vengo, traigo, caigo, oigo.</li><li><b>-zco verbs</b>, -cer/-cir after a vowel: conozco, parezco, ofrezco, conduzco.</li><li><b>Truly irregular</b>: ser (soy, eres, es…), estar (estoy, estás…), ir (voy, vas…), dar (doy), ver (veo), saber (sé).</li></ul>
+<div class="note">Many -go verbs also stem-change: <b>tengo</b> but <b>tienes</b>, <b>digo</b> but <b>dices</b>, <b>vengo</b> but <b>vienes</b>.</div>
+<h3>Why yo matters</h3><p>The yo form is the key to the subjunctive later: tengo → tenga, conozco → conozca. Get yo solid now and that unit becomes easy.</p>`},
+{g:'refl',t:'pres',name:'Reflexive verbs: the pattern',ex:'me levanto · te llamas',f:v=>v.r,m:['levantarse','acostarse','vestirse','irse'],L:`
+<h3>What they are</h3><p>A reflexive verb has <b>-se</b> on the end: lavar<b>se</b>, llamar<b>se</b>. The <b>se</b> means the action comes back to the subject: <i>Lavo el coche</i> (I wash the car) vs. <i>Me lavo</i> (I wash myself).</p>
+<h3>How to build it</h3><p>Conjugate the verb exactly as usual, then put the matching pronoun in front. The pronoun always matches the subject:</p>
+<ul><li>yo <b>me</b> levanto, tú <b>te</b> levantas, él <b>se</b> levanta</li><li>nosotros <b>nos</b> levantamos, vosotros <b>os</b> levantáis, ellos <b>se</b> levantan</li></ul>
+<div class="note">Nothing new to memorise in the verb itself: acostarse is still o→ue (me acuesto), vestirse is still e→i (me visto), irse is still ir (me voy, me fui).</div>
+<h3>Where the pronoun goes</h3><ul><li>Before a conjugated verb: <i><b>Me</b> levanto.</i> <i>No <b>me</b> levanté.</i></li><li>Attached to an infinitive or -ndo form, or before the helper verb, as you like: <i>Voy a levantar<b>me</b></i> = <i><b>Me</b> voy a levantar.</i></li></ul>
+<h3>Four reasons a verb is reflexive</h3><ul><li><b>Daily routine</b>, things you do to yourself: despertarse, ducharse, vestirse, acostarse.</li><li><b>Getting or becoming</b>, a change of state: enojarse (get angry), cansarse (get tired), casarse (get married), ponerse nervioso.</li><li><b>A new meaning</b>: ir (go) → irse (leave), dormir (sleep) → dormirse (fall asleep), llamar (call) → llamarse (be named), poner (put) → ponerse (put on, become).</li><li><b>Each other</b>: <i>Nos vemos mañana</i> (We'll see each other tomorrow).</li></ul>
+<div class="note red">Body parts and clothes take <b>el / la / los</b>, not my or your: <i>Me lavo <b>las</b> manos. Se pone <b>el</b> abrigo.</i> The <b>me</b> or <b>se</b> already says whose.</div>`},
+{g:'refl',ctx:'rf',name:'Reflexive or not?',ex:'lavo el coche · me lavo',L:`
+<h3>Ask one question</h3><p>Who receives the action? If it lands back on the subject, use the reflexive pronoun. If it lands on someone or something else, don't.</p>
+<table><tr><th>Not reflexive</th><th>Reflexive</th></tr>
+<tr><td><i>Lavo el coche.</i> I wash the car.</td><td><i>Me lavo.</i> I wash (myself).</td></tr>
+<tr><td><i>Despierto a mi hijo.</i> I wake my son.</td><td><i>Me despierto.</i> I wake up.</td></tr>
+<tr><td><i>Llamo a Ana.</i> I call Ana.</td><td><i>Me llamo Ana.</i> My name is Ana.</td></tr>
+<tr><td><i>Voy a casa.</i> I'm going home.</td><td><i>Me voy.</i> I'm leaving.</td></tr>
+<tr><td><i>Duermo ocho horas.</i> I sleep eight hours.</td><td><i>Me duermo.</i> I fall asleep.</td></tr>
+<tr><td><i>Pongo la mesa.</i> I set the table.</td><td><i>Me pongo triste.</i> I get sad.</td></tr></table>
+<div class="note">Feeling: <i>Siento frío</i> (I feel cold, a thing) vs. <i>Me siento bien</i> (I feel well, a state).</div>`},
+{g:'past',t:'pret',name:'Preterite: regular',ex:'hablé · comió · vivieron',f:v=>!pretIrr(v),m:['hablar','comer','vivir'],L:`
+<h3>What it means</h3><p>A completed action at a specific point: <i>Ayer hablé con Ana</i> (Yesterday I spoke with Ana). Think snapshot: it started, it ended, done.</p>
+<h3>How to build it</h3><ul><li>-ar: é, aste, ó, amos, asteis, aron</li><li>-er and -ir share one set: í, iste, ió, imos, isteis, ieron</li></ul>
+<div class="note red">Accents change meaning: <b>hablo</b> = I speak, <b>habló</b> = he spoke. Type them (use the buttons under the answer box).</div>
+<h3>Watch for</h3><p>Nosotros of -ar and -ir verbs looks the same as the present (hablamos, vivimos). Context like <i>ayer</i> tells you which.</p>`},
+{g:'past',t:'pret',name:'Preterite: irregulars',ex:'tuve · hice · fui · durmió',f:pretIrr,m:['tener','hacer','ir','dormir'],L:`
+<h3>Strong stems</h3><p>These take a new stem and one shared set of endings with <b>no accents</b>: -e, -iste, -o, -imos, -isteis, -ieron.</p>
+<ul><li>tener → <b>tuv</b>e, estar → <b>estuv</b>e, poder → <b>pud</b>e, poner → <b>pus</b>e, saber → <b>sup</b>e</li><li>querer → <b>quis</b>e, venir → <b>vin</b>e, hacer → <b>hic</b>e (él <b>hizo</b>)</li><li>decir → <b>dij</b>e, traer → <b>traj</b>e, conducir → <b>conduj</b>e: after j, ellos is <b>-eron</b> (dijeron)</li></ul>
+<div class="note">ser and ir share one preterite: <b>fui, fuiste, fue, fuimos, fuisteis, fueron</b>. Context tells you "I was" or "I went". dar and ver are tiny: di, dio, vi, vio, with no accents.</div>
+<h3>Small shifts</h3><ul><li>Spelling in yo: busqué, llegué, empecé (c→qu, g→gu, z→c)</li><li>Vowel stems: i→y in él/ellos: leyó, creyeron, cayó, oyó</li><li>-ir stem changers: e→i, o→u in él/ellos only: pidió, sintió, durmieron</li></ul>`},
+{g:'past',t:'impf',name:'Imperfect: "used to"',ex:'jugaba · comía · era',f:v=>true,m:['hablar','comer','ser','ir'],L:`
+<h3>What it means</h3><p>The background of the past: habits (<i>jugaba</i> = I used to play), descriptions, ongoing actions (was doing), time and age (<i>Eran las tres. Tenía diez años.</i>).</p>
+<h3>How to build it</h3><ul><li>-ar: aba, abas, aba, ábamos, abais, aban</li><li>-er and -ir: ía, ías, ía, íamos, íais, ían</li></ul>
+<div class="note">The easiest tense in Spanish: only <b>three</b> irregular verbs: ser (era), ir (iba), ver (veía).</div>
+<h3>Watch for</h3><p>Yo and él share the same form (yo hablaba, él hablaba), so Spanish speakers often keep the pronoun.</p>`},
+{g:'past',ctx:'pi',name:'Preterite or imperfect?',ex:'fui or iba?',L:`
+<h3>The movie and the snapshot</h3><p>The <b>imperfect</b> paints the scene: what was going on, what things were like, what used to happen. The <b>preterite</b> is what happened: the events that move the story forward.</p>
+<table><tr><th>Preterite (events)</th><th>Imperfect (background)</th></tr>
+<tr><td>Completed actions</td><td>Habits: used to</td></tr><tr><td>A number of times</td><td>Descriptions, feelings</td></tr><tr><td>Start or end points</td><td>Time and age</td></tr><tr><td>The interruption</td><td>The action interrupted</td></tr>
+<tr><td><i>ayer, anoche, de repente, una vez, el año pasado</i></td><td><i>siempre, cada día, mientras, de niño, antes</i></td></tr></table>
+<div class="note"><i>Yo <b>dormía</b> cuando <b>sonó</b> el teléfono.</i> I was sleeping (background) when the phone rang (event).</div>`},
+{g:'fc',t:'fut',name:'Future: "I will"',ex:'hablaré · tendré · haré',f:v=>true,m:['hablar','tener','hacer','decir'],L:`
+<h3>How to build it</h3><p>Keep the <b>whole infinitive</b> and add: é, ás, á, emos, éis, án. The same endings for -ar, -er and -ir.</p>
+<h3>The irregular stems</h3><p>Only the stem changes; the endings never do.</p>
+<ul><li>Drop the vowel, add d: <b>tendr</b>-, <b>pondr</b>-, <b>saldr</b>-, <b>vendr</b>-</li><li>Drop the vowel: <b>podr</b>-, <b>sabr</b>-, <b>querr</b>-, (habr-)</li><li>Shortened: <b>har</b>- (hacer), <b>dir</b>- (decir)</li><li>Compounds follow: mantener → <b>mantendr</b>-, suponer → <b>supondr</b>-</li></ul>
+<div class="note">In conversation, <b>voy a + infinitive</b> is just as common: <i>voy a hablar</i> = I'm going to speak.</div>`},
+{g:'fc',t:'cond',name:'Conditional: "I would"',ex:'hablaría · podría · diría',f:v=>true,m:['hablar','tener','hacer','decir'],L:`
+<h3>How to build it</h3><p>The same stem as the future (whole infinitive, or the irregular stem) plus the endings <b>ía, ías, ía, íamos, íais, ían</b>.</p>
+<div class="note">If you know the future, you know the conditional: tendré → <b>tendría</b>, haré → <b>haría</b>, diré → <b>diría</b>.</div>
+<h3>When to use it</h3><ul><li>Polite requests: <i>¿Podrías ayudarme?</i></li><li>Hypotheticals: <i>Yo iría, pero no tengo tiempo.</i></li><li>Advice: <i>Yo que tú, estudiaría más.</i> (If I were you, I'd study more.)</li></ul>`},
+{g:'subj',t:'subj',name:'Subjunctive: what and how',ex:'hable · coma · viva',f:subjReg,m:['hablar','comer','vivir'],L:`
+<h3>What it is</h3><p>Not a tense but a <b>mood</b>. The indicative states facts. The subjunctive shows up in the second half of a sentence, after <b>que</b>, when the first half colours it with a wish, a feeling, doubt or an opinion.</p>
+<div class="note red"><b>Creo que is not a trigger.</b> Creer and pensar state what you believe is true, so they take the indicative: <i>Creo que <b>es</b> verdad.</i> Make it negative and it becomes doubt: <i>No creo que <b>sea</b> verdad.</i></div>
+<h3>Triggers: WEIRDO</h3><ul><li><b>W</b>ishes: quiero que, espero que</li><li><b>E</b>motions: me alegra que, me molesta que</li><li><b>I</b>mpersonal opinions: es importante que, es posible que</li><li><b>R</b>ecommendations and requests: te recomiendo que, te pido que</li><li><b>D</b>oubt and denial: dudo que, no creo que</li><li><b>O</b>jalá (hopefully)</li></ul>
+<p>It needs two different subjects: <i>Quiero comer</i> (I want to eat) vs. <i>Quiero que <b>comas</b></i> (I want you to eat).</p>
+<h3>How to build it</h3><p>Take the <b>yo present</b>, drop the -o, and switch to the "opposite" vowel: -ar verbs get <b>e</b> endings, -er/-ir verbs get <b>a</b> endings. hablo → hable, como → coma, vivo → viva.</p>`},
+{g:'subj',t:'subj',name:'Subjunctive: irregulars',ex:'sea · vaya · tenga · piense',f:v=>!subjReg(v),m:['tener','pensar','dormir','ser'],L:`
+<h3>Irregular yo carries over</h3><p>Because the subjunctive starts from yo, every odd yo form passes its oddness on: tengo → <b>tenga</b>, hago → <b>haga</b>, conozco → <b>conozca</b>, digo → <b>diga</b>, salgo → <b>salga</b>.</p>
+<h3>Stem changers keep the boot</h3><p>piense, vuelva, quiera (but pensemos, volvamos). Twist: <b>-ir</b> stem changers also change nosotros and vosotros: <b>sintamos, durmamos, pidamos</b>.</p>
+<div class="note"><b>DISHES</b>, the six that don't come from yo: <b>d</b>ar (dé), <b>i</b>r (vaya), <b>s</b>er (sea), <b>h</b>aber (haya), <b>e</b>star (esté), <b>s</b>aber (sepa).</div>
+<h3>Spelling keeps the sound</h3><p>busque, llegue, empiece, juegue, almuerce.</p>`},
+{g:'subj',ctx:'si',name:'Subjunctive or indicative?',ex:'creo que es · no creo que sea',L:`
+<h3>The one-line rule</h3><p>Is the second half presented as <b>real and certain</b>? Indicative. Is it wished for, felt about, doubted, or not yet real? Subjunctive.</p>
+<table><tr><th>Indicative</th><th>Subjunctive</th></tr>
+<tr><td>Creo que / pienso que</td><td>No creo que / no pienso que</td></tr><tr><td>Sé que, es verdad que, es obvio que</td><td>Dudo que, es posible que</td></tr><tr><td>Estoy seguro de que</td><td>Quiero que, espero que, ojalá</td></tr><tr><td>Cuando (habits): <i>cuando llego</i></td><td>Cuando (future): <i>cuando llegue</i></td></tr><tr><td>A person who exists: <i>un amigo que habla</i></td><td>Someone you're looking for: <i>alguien que hable</i></td></tr><tr><td></td><td>Para que (always)</td></tr></table>`}
+];
+UNITS.forEach((u,k)=>{u.id=k+1;if(!u.ctx){u.pool=VERBS.filter(u.f).map(v=>v.i);u.set=new Set(u.pool)}});
+
+const CTXN={pi:'Preterite or imperfect?',si:'Subjunctive or indicative?',rf:'Reflexive or not?'};
+function ctxAns(u,x){const v=VB[x.v];
+ if(u==='rf'){const t=x.t||'pres',r=conj(v,t,x.p).f,n=conjB(v,t,x.p).f;return x.a==='r'?{g:r,b:n,gl:'reflexive',bl:'not reflexive'}:{g:n,b:r,gl:'not reflexive',bl:'reflexive'}}
+ const lab={pret:'preterite',impf:'imperfect',pres:'indicative',subj:'subjunctive'},alt=u==='pi'?(x.a==='pret'?'impf':'pret'):(x.a==='pres'?'subj':'pres');
+ return {g:conj(v,x.a,x.p).f,b:conj(v,alt,x.p).f,gl:lab[x.a],bl:lab[alt]}}
+/* ---------- state & storage ---------- */
+const LK='conjuga.v1',DOCS=[...TENSES,'ctx','meta'],INT=[0,1,2,4,8,16,32];
+let S={cards:{},meta:{days:[],total:0,right:0,vos:false},u:{}};
+DOCS.forEach(d=>{if(d!=='meta')S.cards[d]={}});
+try{const x=JSON.parse(localStorage.getItem(LK)||'null');if(x&&x.cards){Object.assign(S.cards,x.cards);Object.assign(S.meta,x.meta||{});S.u=x.u||{}}}catch(e){}
+const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const persons=()=>S.meta.vos?[0,1,2,3,4,5]:[0,1,2,3,5];
+let DB=null;const dirty=new Set(),busy=new Set();let ft=0;
+const syncEl=document.getElementById('sync');
+function persist(doc){S.u[doc]=Date.now();try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}dirty.add(doc);clearTimeout(ft);ft=setTimeout(flush,1200)}
+function flush(){
+ if(!DB)return;
+ [...dirty].forEach(d=>{if(busy.has(d))return;dirty.delete(d);busy.add(d);
+  const val=d==='meta'?S.meta:S.cards[d];
+  Promise.resolve().then(()=>DB.doc(d).set({j:JSON.stringify(val),u:S.u[d]||Date.now()}))
+   .then(()=>{syncEl.textContent='Progress saved to your Claude account'})
+   .catch(()=>{dirty.add(d);syncEl.textContent='Saved on this device; account sync will retry'})
+   .finally(()=>{busy.delete(d);if(dirty.has(d)){clearTimeout(ft);ft=setTimeout(flush,3000)}})});
+}
+async function connect(){
+ try{
+  if(!window.claude||!window.claude.use)return;
+  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  const col=db.collection('data/users/'+id);
+  let tm;const snaps=await Promise.race([Promise.all(DOCS.map(d=>col.doc(d).get())),new Promise((_,r)=>{tm=setTimeout(()=>r('timeout'),10000)})]);clearTimeout(tm);
+  let changed=false;
+  snaps.forEach((sn,k)=>{const d=DOCS[k];
+   if(sn.exists){const x=sn.data();const ru=x.u||0,lu=S.u[d]||0;
+    if(ru>lu){try{const val=JSON.parse(x.j);if(d==='meta')S.meta=Object.assign({days:[],total:0,right:0,vos:false},val);else S.cards[d]=val;S.u[d]=ru;changed=true}catch(e){}}
+    else if(lu>ru)dirty.add(d)}
+   else if(S.u[d]&&!(sn.metadata&&sn.metadata.fromCache))dirty.add(d)});
+  DB=col;syncEl.textContent='Progress saved to your Claude account';
+  if(changed){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}if(!SES)route()}
+  flush();
+ }catch(e){syncEl.textContent='Progress saved on this device'}
+}
+
+/* ---------- stats ---------- */
+function unitStats(u){
+ const T=today();
+ if(u.ctx){const n=CTX[u.ctx].length;let sc=0,due=0,seen=0;CTX[u.ctx].forEach((_,i)=>{const c=S.cards.ctx[u.ctx+'.'+i];if(c){seen++;sc+=Math.min(c[0],2);if(c[1]<=T)due++}});return {m:sc/(2*n),due,seen}}
+ const map=S.cards[u.t],ps=new Set(persons());let sc=0,due=0,seen=0;
+ for(const k in map){const [v,p]=k.split('.');if(!u.set.has(v)||!ps.has(+p))continue;const c=map[k];seen++;sc+=Math.min(c[0],3);if(c[1]<=T)due++}
+ const target=Math.min(u.pool.length*ps.size,40);return {m:Math.min(1,sc/(3*target)),due,seen};
+}
+function allDue(){const T=today(),out=[];const ps=new Set(persons());
+ TENSES.forEach(t=>{for(const k in S.cards[t]){const c=S.cards[t][k];const [v,p]=k.split('.');if(c[1]<=T&&VB[v]&&ps.has(+p))out.push({kind:'conj',v,t,p:+p,d:c[1]})}});
+ for(const k in S.cards.ctx){const c=S.cards.ctx[k];const [u,i]=k.split('.');if(c[1]<=T&&CTX[u]&&CTX[u][+i])out.push({kind:'ctx',u,i:+i,d:c[1]})}
+ return out.sort((a,b)=>a.d-b.d)}
+function streak(){const ds=new Set(S.meta.days);let d=today();if(!ds.has(d))d--;let n=0;while(ds.has(d)){n++;d--}return n}
+function learned(){let n=0;DOCS.forEach(d=>{if(d!=='meta')for(const k in S.cards[d])if(S.cards[d][k][0]>=1)n++});return n}
+const nextUnit=()=>UNITS.find(u=>unitStats(u).m<.6)||UNITS[UNITS.length-1];
+
+/* ---------- views ---------- */
+const main=document.getElementById('main'),topx=document.getElementById('topx');
+let SES=null;
+function setNav(v){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));document.getElementById('duePill').textContent=allDue().length}
+function route(){
+ SES=null;const h=location.hash.slice(1);
+ if(h==='review')return viewReview();
+ if(h==='verbs')return viewVerbs();
+ const m=h.match(/^unit-(\d+)$/);if(m&&UNITS[+m[1]-1])return viewUnit(UNITS[+m[1]-1]);
+ viewPath();
+}
+const wotd=()=>{const T=today(),N=WORDS.length;return [0,1,2,3,4].map(k=>((T*5+k)%N+N)%N)};
+function wordsBlock(){const ids=wotd();
+ return `<section class="grp"><header><h2>Words of the day</h2><p>Five new A2/B1 words every day. Guess the meaning, then tap to check.</p></header>
+ <div class="words">${ids.map(i=>{const w=WORDS[i],c=S.cards.ctx['w.'+i];return `<button class="word" data-w="${i}"><span class="wp">${w[2]}${c&&c[0]>0?' · learning':''}</span><b>${w[0]}</b><span class="wm">Tap to reveal</span><span class="wx"><span class="wen">${w[1]}</span><span>${w[3]}</span><i>${w[4]}</i></span></button>`}).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn" id="wq">Quiz me on these</button><span style="color:var(--mute);font-size:14px">Quizzed words join your review queue, so they come back.</span></div></section>`}
+function viewPath(){
+ setNav('path');const nu=nextUnit(),due=allDue().length,acc=S.meta.total?Math.round(100*S.meta.right/S.meta.total)+'%':'-';
+ topx.innerHTML=`<div class="hero"><div><h1>Your conjugation path</h1><p>${UNITS.length} short units, from the regular present to the subjunctive, built on ${VERBS.length} of the most common verbs, including ${VERBS.filter(v=>v.r).length} reflexive ones. Read the lesson, then type the forms from memory. Each card comes back right before you would forget it.</p></div>
+ <div class="today"><h3>Today</h3><div class="nums"><div><b>${due}</b><span>due for review</span></div><div><b>${streak()}</b><span>day streak</span></div><div><b>${learned()}</b><span>forms learned</span></div></div>
+ <div class="row">${due?`<a class="btn sun" href="#review">Review ${due} due</a>`:''}<a class="btn${due?' ghost':' sun'}" href="#unit-${nu.id}">${unitStats(nu).seen?'Continue':'Start'}: unit ${nu.id}</a></div>
+ <p style="margin:12px 0 0;font-size:13px;color:var(--mute)">Accuracy so far: ${acc}</p></div></div>`;
+ main.innerHTML=`<div class="wrap sec">${wordsBlock()}${GROUPS.map(g=>`<section class="grp"><header><h2>${g.n}</h2><p>${g.d}</p></header><div class="tiles">${UNITS.filter(u=>u.g===g.k).map(u=>{const s=unitStats(u),pc=Math.round(s.m*100);
+  return `<a class="tile${u===nu?' next':''}" href="#unit-${u.id}">${u===nu?'<span class="tag">Next up</span>':s.due?`<span class="tag">${s.due} due</span>`:''}<span class="num">${u.id}</span><h3>${u.name}</h3><div class="ex">${u.ex}</div><div class="meter"><i style="width:${pc}%"></i></div><div class="tmeta"><span>${pc}% mastered</span><span>${u.ctx?CTX[u.ctx].length+' sentences':u.pool.length+' verbs'}</span></div></a>`}).join('')}</div></section>`).join('')}
+ <div class="how"><div><h3>Learn, then recall</h3><p>Each unit opens with the pattern. Practice makes you type the form, which builds memory far better than recognising it.</p></div><div><h3>Spaced repetition</h3><p>Right answers come back in 1, 2, 4, 8, 16 then 32 days. A miss comes back later in the same session and again today.</p></div><div><h3>Mix it up</h3><p>Review pulls due cards from every tense at once. Mixing tenses forces you to choose, which is the real skill.</p></div></div>
+ <div class="set"><label><input type="checkbox" id="vos" ${S.meta.vos?'checked':''}> Practise vosotros forms (used in Spain)</label><span id="rst"><button class="lnk" id="rstb">Reset all progress</button></span></div></div>`;
+ main.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{b.classList.toggle('open');if(b.classList.contains('open'))say(WORDS[+b.dataset.w][0])});
+ document.getElementById('wq').onclick=()=>{const T=today(),ids=new Set(wotd());[1,2].forEach(d=>{const N=WORDS.length;[0,1,2,3,4].forEach(k=>ids.add((((T-d)*5+k)%N+N)%N))});start(shuffle([...ids].slice(0,5)).concat(shuffle([...ids].slice(5)).slice(0,5)).map(i=>({kind:'ctx',u:'w',i})),null)};
+ document.getElementById('vos').onchange=e=>{S.meta.vos=e.target.checked;persist('meta');viewPath()};
+ document.getElementById('rstb').onclick=()=>{const r=document.getElementById('rst');r.innerHTML='Erase every card and streak? <button class="lnk" id="rsy">Yes, erase</button> <button class="lnk" style="color:var(--blue)" id="rsn">Keep it</button>';
+  document.getElementById('rsn').onclick=viewPath;document.getElementById('rsy').onclick=()=>{DOCS.forEach(d=>{if(d!=='meta')S.cards[d]={}});S.meta={days:[],total:0,right:0,vos:S.meta.vos};DOCS.forEach(persist);viewPath()}};
+}
+function formTable(verbs,t){const ps=persons();
+ return `<div class="scroll"><table><thead><tr><th></th>${verbs.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>${ps.map(p=>`<tr><td class="pr">${PRS[p]}</td>${verbs.map(v=>`<td>${tileF(conj(VB[v],t,p))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function viewUnit(u){
+ setNav('');const s=unitStats(u);
+ topx.innerHTML=`<div class="uhead"><div><a href="#path" style="color:#cfd8ff">← Path</a><h1 style="margin-top:8px">${u.id}. ${u.name}</h1><p>${u.ctx?'Pick the right form in real sentences, then see why.':TN[u.t]+' · '+u.pool.length+' verbs · '+Math.round(s.m*100)+'% mastered'+(s.due?' · '+s.due+' due':'')}</p></div><button class="btn sun" id="go">Practise ${u.ctx?10:12} cards</button></div>`;
+ const right=u.ctx?`<h3>Example sentences</h3>${CTX[u.ctx].slice(0,6).map(x=>`<p>${x.s.replace('___','<b>'+ctxAns(u.ctx,x).g+'</b>')}<br><span class="en">${x.en}</span></p>`).join('')}`
+  :`<h3>Model verbs</h3>${formTable(u.m,u.t)}<div class="key"><span class="f"><b>stem</b><u>ending</u></span><span class="f x"><b>irregular</b></span></div>`;
+ main.innerHTML=`<div class="wrap sec"><div class="lesson"><div>${u.L}</div><div>${right}</div></div>
+ ${u.ctx?'':`<h3 style="margin:30px 0 10px">Verbs in this unit</h3><div class="chips">${u.pool.map(v=>`<a class="chip" href="#verbs" data-vv="${v}">${v}</a>`).join('')}</div>`}
+ <div class="row" style="margin-top:26px"><button class="btn sun" id="go2">Practise now</button>${u.id<UNITS.length?`<a class="btn ghost" href="#unit-${u.id+1}">Next unit →</a>`:''}</div></div>`;
+ document.getElementById('go').onclick=document.getElementById('go2').onclick=()=>start(build(u),u);
+ main.querySelectorAll('[data-vv]').forEach(a=>a.onclick=()=>{CUR=a.dataset.vv});
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(u){
+ const T=today();
+ if(u.ctx){const L=CTX[u.ctx].map((_,i)=>({kind:'ctx',u:u.ctx,i,c:S.cards.ctx[u.ctx+'.'+i]}));
+  const due=L.filter(x=>x.c&&x.c[1]<=T),fresh=shuffle(L.filter(x=>!x.c)),rest=shuffle(L.filter(x=>x.c&&x.c[1]>T)).sort((a,b)=>a.c[0]-b.c[0]);
+  return shuffle([...due,...fresh,...rest].slice(0,10))}
+ const ps=persons(),map=S.cards[u.t],due=[],seen=[],out=[];
+ u.pool.forEach(v=>ps.forEach(p=>{const c=map[v+'.'+p];if(c)(c[1]<=T?due:seen).push({kind:'conj',v,t:u.t,p,c})}));
+ due.sort((a,b)=>a.c[1]-b.c[1]);out.push(...due.slice(0,7));
+ let nNew=Math.min(6,12-out.length);
+ for(let pass=0;pass<3&&nNew>0;pass++)for(const v of u.pool){if(nNew<=0)break;const un=ps.filter(p=>!map[v+'.'+p]&&!out.some(x=>x.v===v&&x.p===p));if(!un.length)continue;out.push({kind:'conj',v,t:u.t,p:un[Math.floor(Math.random()*un.length)]});nNew--}
+ shuffle(seen).sort((a,b)=>a.c[0]-b.c[0]);for(const x of seen){if(out.length>=12)break;if(!out.includes(x))out.push(x)}
+ let guard=0;while(out.length<12&&guard++<200){const v=u.pool[Math.floor(Math.random()*u.pool.length)],p=ps[Math.floor(Math.random()*ps.length)];if(!out.some(x=>x.v===v&&x.p===p))out.push({kind:'conj',v,t:u.t,p})}
+ return shuffle(out);
+}
+function viewReview(){
+ setNav('review');const due=allDue();
+ topx.innerHTML=`<div class="uhead"><div><h1>Review</h1><p>Everything due today, from every tense, mixed together. Mixing is harder, and that is exactly why it works.</p></div></div>`;
+ const started=TENSES.filter(t=>Object.keys(S.cards[t]).length);
+ main.innerHTML=`<div class="wrap sec"><div class="card" style="margin:0"><h2>${due.length?due.length+' cards due':'All caught up'}</h2>
+ <p style="margin-top:8px;color:var(--mute)">${due.length?'Up to 20 at a time, oldest first.':started.length?'Nothing is due. Mixed practice pulls cards you have seen from '+started.map(t=>TN[t].toLowerCase()).join(', ')+'.':'Start a unit first; cards you study will show up here when they are due.'}</p>
+ <div class="row" style="margin-top:16px">${due.length?'<button class="btn sun" id="rv">Start review</button>':''}${started.length?'<button class="btn'+(due.length?' ghost':' sun')+'" id="mx">Mixed practice</button>':'<a class="btn sun" href="#unit-1">Go to unit 1</a>'}</div></div></div>`;
+ const rv=document.getElementById('rv'),mx=document.getElementById('mx');
+ if(rv)rv.onclick=()=>start(due.slice(0,20),null);
+ if(mx)mx.onclick=()=>{const ps=new Set(persons());const all=[];started.forEach(t=>{for(const k in S.cards[t]){const [v,p]=k.split('.');if(VB[v]&&ps.has(+p))all.push({kind:'conj',v,t,p:+p,b:S.cards[t][k][0]})}});
+  shuffle(all).sort((a,b)=>a.b-b.b);start(shuffle(all.slice(0,Math.max(12,Math.min(30,all.length))).slice(0,15)),null)};
+}
+let CUR='tener',HL=null,IDX=null;
+function buildIdx(){IDX=new Map();VERBS.forEach(v=>TENSES.forEach(t=>[0,1,2,3,4,5].forEach(p=>{const f=bare(conj(v,t,p).f);const b=bare(conjB(v,t,p).f);[f,b].forEach(k=>{if(!IDX.has(k))IDX.set(k,[]);const L=IDX.get(k);if(!L.some(h=>h.v===v.i&&h.t===t&&h.p===p))L.push({v:v.i,t,p})})})))}
+const meanings=v=>gloss(v).toLowerCase().replace(/\(.*?\)/g,'').split(/[,;]/).map(m=>m.replace(/^\s*(to\s+)?/,'').trim()).filter(Boolean);
+function searchVerbs(q){
+ let s=bare(q.trim().toLowerCase()).replace(/^to\s+/,'');
+ if(!s)return VERBS.slice().sort((a,b)=>bare(a.i).localeCompare(bare(b.i))).map(v=>({v,sc:0}));
+ if(!IDX)buildIdx();
+ const best=new Map();const add=(v,sc,note,hl)=>{const o=best.get(v.i);if(!o||o.sc<sc)best.set(v.i,{v,sc,note,hl})};
+ VERBS.forEach(v=>{const sp=bare(v.i);
+  if(sp===s)add(v,100);else if(sp.startsWith(s))add(v,80-sp.length*.2);else if(s.length>2&&sp.includes(s))add(v,40);
+  const ms=meanings(v);const ph=' '+(gloss(v)+' '+v.e+' '+(v.ep||'')).toLowerCase().replace(/[(),;:]/g,' ').replace(/\s+/g,' ')+' ';
+  const mi=ms.findIndex(m=>m===s);
+  if(mi>=0)add(v,97-mi-(v.r?1:0));
+  else if(ph.includes(' '+s+' '))add(v,88-(v.r?1:0));
+  else if(s.length>1&&ph.split(' ').some(w=>w.startsWith(s)))add(v,60);
+ });
+ (IDX.get(s)||[]).forEach(h=>{const v=VB[h.v];if(bare(v.i)===s)return;add(v,92,`${s} = ${TN[h.t].toLowerCase()}, ${PRS[h.p]}`,{t:h.t,p:h.p})});
+ return [...best.values()].sort((a,b)=>b.sc-a.sc||a.v.i.length-b.v.i.length);
+}
+function viewVerbs(){
+ setNav('verbs');
+ topx.innerHTML=`<div class="uhead"><div><h1>Verb tables</h1><p>Every form of all ${VERBS.length} verbs. Search in Spanish or English, or type any form you've seen (tuve, fuimos, me acuesto) to find its verb.</p></div></div>`;
+ main.innerHTML=`<div class="wrap sec"><div class="vt"><div><input class="search" id="q" placeholder="Try: feel, to remember, tuve, hablar" aria-label="Search verbs in Spanish or English" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="vlist" id="vl"></div></div><div id="vtab"></div></div></div>`;
+ const q=document.getElementById('q'),vl=document.getElementById('vl');let res=[];
+ const list=()=>{res=searchVerbs(q.value);vl.innerHTML=res.length?res.slice(0,120).map(r=>`<button class="vrow${r.v.i===CUR?' on':''}" data-v="${r.v.i}" ${r.hl?`data-t="${r.hl.t}" data-p="${r.hl.p}"`:''}><b>${r.v.i}</b><span>${gloss(r.v)}${r.note?`<em>${esc(r.note)}</em>`:''}</span></button>`).join(''):'<p style="color:var(--mute);padding:12px">No verb matches. Try another word, or the infinitive.</p>'};
+ const show=()=>{const v=VB[CUR],ps=persons();
+  document.getElementById('vtab').innerHTML=`<h2>${v.i}</h2><p style="color:var(--mute);margin-top:4px">${gloss(v)}${v.r?` · <span class="ctag">reflexive</span> not reflexive: <a href="#verbs" data-go="${baseInf(v)}">${baseInf(v)}</a>`:''}</p><div class="scroll"><table><thead><tr><th></th>${TENSES.map(t=>`<th>${TN[t].replace('Present subjunctive','Subjunctive')}</th>`).join('')}</tr></thead><tbody>${ps.map(p=>`<tr><td class="pr">${PRS[p]}</td>${TENSES.map(t=>{const r=conj(v,t,p);const irr=r.f!==regular(v,t,p);return `<td${HL&&HL.t===t&&HL.p===p?' class="hl"':''}><button class="cell" data-say="${r.f}" title="${eng(v,t,p)}">${tile(r,irr)}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="key"><span class="f"><b>regular</b><u>ending</u></span><span class="f x"><b>irregular</b><u>form</u></span>${v.r?'<span class="f"><i>pronoun</i></span>':''}<span>Hover a form for its English meaning.</span></div>`;
+  document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  const g=document.querySelector('[data-go]');if(g)g.onclick=e=>{e.preventDefault();if(VB[g.dataset.go]){CUR=g.dataset.go;HL=null;list();show()}}};
+ const pick=b=>{CUR=b.dataset.v;HL=b.dataset.t?{t:b.dataset.t,p:+b.dataset.p}:null;list();show()};
+ let tq=0;q.oninput=()=>{list();clearTimeout(tq);tq=setTimeout(()=>{if(q.value.trim()&&res[0]){const r=res[0];CUR=r.v.i;HL=r.hl||null;list();show()}},250)};
+ q.onkeydown=e=>{if(e.key==='Enter'){const b=vl.querySelector('.vrow');if(b)pick(b)}};
+ vl.onclick=e=>{const b=e.target.closest('[data-v]');if(b)pick(b)};
+ list();show();
+}
+
+/* ---------- practice session ---------- */
+function start(items,unit){SES={items:items.map(x=>({...x})),i:0,right:0,n:0,miss:[],unit,done:false,ans:false,hint:false};window.scrollTo(0,0);topx.innerHTML='';renderItem()}
+function record(it,res){
+ const T=today();let map,key;
+ if(it.kind==='ctx'){map=S.cards.ctx;key=it.u+'.'+it.i}else{map=S.cards[it.t];key=it.v+'.'+it.p}
+ const c=(map[key]||[0,T,0,0]).slice();c[2]++;
+ if(res==='ok'){c[0]=Math.min(c[0]+1,6);c[1]=T+INT[c[0]];c[3]++}else if(res==='slip'){c[1]=T+1}else{c[0]=0;c[1]=T}
+ map[key]=c;
+ if(!S.meta.days.includes(T)){S.meta.days.push(T);S.meta.days=S.meta.days.slice(-400)}
+ S.meta.total++;if(res==='ok')S.meta.right++;
+ persist(it.kind==='ctx'?'ctx':it.t);persist('meta');
+}
+function shell(inner){const pc=Math.round(100*SES.i/SES.items.length);
+ main.innerHTML=`<div class="stage"><div class="wrap"><div class="prog"><button class="x" id="quit">✕ End</button><div class="meter"><i style="width:${pc}%"></i></div><span style="font-size:14px;color:var(--mute);white-space:nowrap">${SES.i+1} / ${SES.items.length}</span></div><div class="card">${inner}</div></div></div>`;
+ document.getElementById('quit').onclick=()=>{SES.items=SES.items.slice(0,SES.i);finish()}}
+function renderItem(){
+ if(SES.i>=SES.items.length)return finish();
+ const it=SES.items[SES.i];SES.ans=false;SES.hint=false;
+ if(it.kind==='ctx')return renderCtx(it);
+ const v=VB[it.v],u=UNITS.find(x=>x.t===it.t&&x.set&&x.set.has(it.v));
+ shell(`<span class="ctag">${TN[it.t]}</span>${SES.unit?'':`<span class="ctag" style="background:var(--sunt);color:var(--sunk)">Review</span>`}
+ <div class="inf">${v.i}</div><div class="gl">${gloss(v)}</div>
+ <div class="who"><b>${PR[it.p]}</b><span>"${eng(v,it.t,it.p)}"</span></div>
+ <form class="ans" id="af"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the ${TN[it.t].toLowerCase()} form" aria-label="Your answer"><button class="btn" id="chk">Check</button></form>
+ <div class="keys">${'áéíóúñü'.split('').map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}<button type="button" class="hint" id="hint">Show endings</button></div><div id="hb" class="hintbox"></div><div id="fb"></div>`);
+ const inp=document.getElementById('ans');inp.focus();
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(SES.ans)return;const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+b.dataset.k+inp.value.slice(e);inp.focus();inp.setSelectionRange(s+1,s+1)});
+ document.getElementById('hint').onclick=()=>{if(SES.ans)return;SES.hint=true;const c=cls(v);const e=it.t==='fut'||it.t==='cond'?END[it.t]:END[it.t][it.t==='pres'?c:c==='ar'?'ar':'er'];
+  document.getElementById('hb').innerHTML=`Regular ${TN[it.t].toLowerCase()} endings for -${c}${it.t==='fut'||it.t==='cond'?' (added to the infinitive)':''}: <b>${persons().map(p=>e[p]).join(', ')}</b>. A hint caps this card at "almost".`};
+ document.getElementById('af').onsubmit=ev=>{ev.preventDefault();if(SES.ans){next();return}check(it,inp.value)};
+}
+function check(it,raw){
+ const v=VB[it.v],r=conj(v,it.t,it.p);
+ let a=raw.trim().toLowerCase().replace(/\s+/g,' ');const pn=['yo ','tú ','tu ','él ','el ','ella ','usted ','nosotros ','vosotros ','ellos ','ellas ','ustedes '];for(const x of pn)if(a.startsWith(x)){a=a.slice(x.length);break}
+ if(!a)return;
+ let res=a===r.f?'ok':bare(a)===bare(r.f)?'slip':'bad';if(res==='ok'&&SES.hint)res='slip';
+ SES.ans=true;SES.n++;if(res==='ok')SES.right++;else SES.miss.push({q:v.i+' · '+TN[it.t]+' · '+PRS[it.p],a:r.f});
+ record(it,res);
+ if(res==='bad'&&!it.re){SES.items.splice(Math.min(SES.i+4,SES.items.length),0,{kind:'conj',v:it.v,t:it.t,p:it.p,re:1})}
+ const inp=document.getElementById('ans');inp.readOnly=true;inp.classList.add(res==='ok'?'ok':'bad');
+ document.getElementById('chk').textContent='Continue';
+ const msg=res==='ok'?'Correct':res==='slip'?(SES.hint&&a===r.f?'Right, with a hint. It comes back tomorrow.':'Almost: check the accent. Accents change meaning.'):`Not quite: you wrote "${esc(a)}". It comes back in a few cards.`;
+ document.getElementById('fb').innerHTML=`<div class="verdict ${res}">${msg}</div><div class="row">${tileF(r).replace('class="f','class="f big')}<button class="spk" type="button" id="sp">▶ Hear it</button></div><p class="why">${r.n}</p>
+ <div class="mini">${persons().map(p=>{const x=conj(v,it.t,p);return `<div class="${p===it.p?'cur':''}"><span>${PRS[p]}</span><b>${x.f}</b></div>`}).join('')}</div>`;
+ document.getElementById('sp').onclick=()=>say(r.f);
+ document.getElementById('chk').focus();
+}
+function renderCtx(it){
+ if(it.u==='w')return renderWord(it);
+ const x=CTX[it.u][it.i],v=VB[x.v],A=ctxAns(it.u,x),good=A.g,cap=x.s.startsWith('___');
+ const opts=shuffle([{f:A.g,l:A.gl,ok:1},{f:A.b,l:A.bl,ok:0}]);
+ const fill=f=>cap?f[0].toUpperCase()+f.slice(1):f;
+ shell(`<span class="ctag">${CTXN[it.u]}</span>
+ <p class="sent" id="sn">${x.s.replace('___',`<span class="blank">(${it.u==='rf'?baseInf(v)+' / '+v.i:v.i})</span>`)}</p>
+ <div class="opts">${opts.map((o,k)=>`<button data-o="${k}">${fill(o.f)}</button>`).join('')}</div><div id="fb"></div>`);
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(SES.ans)return;SES.ans=true;const o=opts[+b.dataset.o];SES.n++;
+  const res=o.ok?'ok':'bad';if(o.ok)SES.right++;else SES.miss.push({q:x.s.replace('___','…'),a:good});
+  record(it,res);if(!o.ok&&!it.re)SES.items.splice(Math.min(SES.i+4,SES.items.length),0,{kind:'ctx',u:it.u,i:it.i,re:1});
+  document.querySelectorAll('[data-o]').forEach((bb,k)=>{bb.classList.add(opts[k].ok?'ok':'bad');bb.innerHTML=fill(opts[k].f)+`<small>${opts[k].l}</small>`});
+  document.getElementById('sn').innerHTML=x.s.replace('___',`<span class="blank fill">${fill(good)}</span>`);
+  document.getElementById('fb').innerHTML=`<div class="fb"><div class="verdict ${res}">${o.ok?'Correct':'Not this time'}</div><p class="why">${x.w}</p><p class="en">${x.en}</p><div class="row"><button class="spk" id="sp">▶ Hear the sentence</button><button class="btn" id="nx">Continue</button></div></div>`;
+  document.getElementById('sp').onclick=()=>say(x.s.replace('___',good));const nx=document.getElementById('nx');nx.onclick=next;nx.focus()});
+}
+function renderWord(it){
+ const w=WORDS[it.i];
+ const others=shuffle(WORDS.map((_,k)=>k).filter(k=>k!==it.i&&WORDS[k][2].split(',')[0]===w[2].split(',')[0])).slice(0,3);
+ const opts=shuffle([{k:it.i,ok:1},...others.map(k=>({k,ok:0}))]);
+ shell(`<span class="ctag">Word of the day</span><span class="ctag" style="background:var(--sunt);color:var(--sunk)">${w[2]}</span>
+ <p class="sent" style="margin-bottom:6px">${w[1]}</p><p class="en">"${w[4]}"</p>
+ <div class="opts" style="margin-top:16px">${opts.map((o,j)=>`<button data-o="${j}">${WORDS[o.k][0]}</button>`).join('')}</div><div id="fb"></div>`);
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(SES.ans)return;SES.ans=true;const o=opts[+b.dataset.o];SES.n++;
+  const res=o.ok?'ok':'bad';if(o.ok)SES.right++;else SES.miss.push({q:w[1],a:w[0]});
+  record(it,res);if(!o.ok&&!it.re)SES.items.splice(Math.min(SES.i+3,SES.items.length),0,{kind:'ctx',u:'w',i:it.i,re:1});
+  document.querySelectorAll('[data-o]').forEach((bb,j)=>{if(opts[j].ok)bb.classList.add('ok');else if(bb===b)bb.classList.add('bad')});
+  document.getElementById('fb').innerHTML=`<div class="fb"><div class="verdict ${res}">${o.ok?'Correct':'It\'s '+w[0]}</div><p class="sent" style="font-size:20px;margin:6px 0">${w[3]}</p><p class="en">${w[4]}</p><div class="row"><button class="spk" id="sp">▶ Hear it</button><button class="btn" id="nx">Continue</button></div></div>`;
+  document.getElementById('sp').onclick=()=>say(w[0]+'. '+w[3]);const nx=document.getElementById('nx');nx.onclick=next;nx.focus()});
+}
+function next(){SES.i++;renderItem();window.scrollTo(0,0)}
+function finish(){
+ const n=SES.n,r=SES.right,u=SES.unit;
+ main.innerHTML=`<div class="stage"><div class="wrap"><div class="card done"><h2>${n?'Session done':'Session ended'}</h2><div class="score">${n?Math.round(100*r/n)+'%':'-'}</div><p style="color:var(--mute)">${r} of ${n} right first time${u?' · unit '+u.id+' is '+Math.round(100*unitStats(u).m)+'% mastered':''}</p>
+ ${SES.miss.length?`<div class="miss"><h3>To look at again</h3>${SES.miss.map(m=>`<div><span>${esc(m.q)}</span><b>${esc(m.a)}</b></div>`).join('')}</div>`:''}
+ <div class="row" style="justify-content:center;margin-top:16px">${u?`<button class="btn sun" id="again">Another round</button><a class="btn ghost" href="#unit-${u.id}">Back to lesson</a>`:'<a class="btn sun" href="#review">Back to review</a>'}<a class="btn ghost" href="#path">Path</a></div></div></div></div>`;
+ const ag=document.getElementById('again');if(ag)ag.onclick=()=>start(build(u),u);
+ SES=null;setNav(u?'':'review');
+}
+
+/* ---------- speech ---------- */
+let TTS=null;
+function say(text){
+ if(TTS){TTS.speak(text,{language:'es'}).catch(()=>{});return}
+ try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const m=new SpeechSynthesisUtterance(text);m.lang='es-ES';m.rate=.9;ss.speak(m)}catch(e){}
+}
+if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{TTS=t}).catch(()=>{});
+
+window.addEventListener('hashchange',route);
+route();connect();
+window.__conj=conj;window.__VB=VB;window.__eng=eng;window.__UNITS=UNITS;
+}
+</script>
+</body>
+</html>
