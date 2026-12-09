@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conjuga Spanish Verbs</title>
-<meta name="claude:search" content="A Spanish verb conjugation trainer with fourteen units, from the regular present through reflexive verbs to the subjunctive, with short lessons, typed practice and spaced repetition over about 250 common verbs. Includes sentence drills (preterite vs imperfect, reflexive or not, subjunctive vs indicative), five daily A2/B1 words of the day with a quiz, and verb tables searchable in Spanish or English. Cobalt and saffron tile styling; similar to an Anki-style flashcard drill.">
+<meta name="claude:search" content="A Spanish verb conjugation trainer with seventeen units, from the regular present through reflexive verbs and direct and indirect object pronouns (lo, le, se lo) to the subjunctive, with short lessons, typed practice and spaced repetition over about 250 common verbs. Includes sentence drills (preterite vs imperfect, reflexive or not, subjunctive vs indicative), five daily A2/B1 words of the day with a quiz, and verb tables searchable in Spanish or English. Cobalt and saffron tile styling; similar to an Anki-style flashcard drill.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,6 +149,9 @@ form.ans input.bad{border-color:var(--red);background:var(--redt)}
 .opts button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 22px Outfit,sans-serif}
 .opts button:hover{border-color:var(--blue)}
 .opts button.ok{border-color:var(--ok);background:var(--okt)}.opts button.bad{border-color:var(--red);background:var(--redt)}
+.opts.list{grid-template-columns:1fr}
+.opts.list button{font:600 18px Inter,sans-serif;text-align:left;padding:12px 16px;min-height:56px}
+u.hlw{text-decoration:none;background:var(--sunt);color:var(--sunk);border-radius:6px;padding:0 4px}
 .opts button small{display:block;font:500 13px Inter,sans-serif;color:var(--mute)}
 .en{color:var(--mute);font-style:italic}
 .done{text-align:center}
@@ -749,6 +752,65 @@ const WORDS=[
 ['hacer caso','to pay attention, to listen to','phrase','Nunca me haces caso.','You never listen to me.']
 ];
 CTX.w=WORDS;
+
+/* object pronoun drills: o[0] is the right answer; r = words to replace, en:1 = prompt is English */
+CTX.do=[
+{s:'Compro el pan.',r:'el pan',o:['Lo compro.','La compro.','Le compro.'],w:'El pan is masculine singular, so lo. The pronoun goes right before the conjugated verb.',en:'I buy it.'},
+{s:'Leo la revista.',r:'la revista',o:['La leo.','Lo leo.','Le leo.'],w:'La revista is feminine singular, so la.',en:'I read it.'},
+{s:'Veo a mis amigos.',r:'a mis amigos',o:['Los veo.','Les veo.','Las veo.'],w:'Your friends are what you see: a direct object. The little "a" in front of people (personal a) does not make it indirect. Masculine plural: los.',en:'I see them.'},
+{s:'Llamo a mis hermanas.',r:'a mis hermanas',o:['Las llamo.','Les llamo.','Los llamo.'],w:'Llamar takes a direct object: you call them. Feminine plural: las.',en:'I call them.'},
+{s:'Ella hierve el agua.',r:'el agua',o:['Ella la hierve.','Ella lo hierve.','Ella le hierve.'],w:'Agua is feminine. It only takes el because it starts with a stressed a- sound. The pronoun shows the real gender: la.',en:'She boils it.'},
+{s:'No tengo las llaves.',r:'las llaves',o:['No las tengo.','Las no tengo.','No tengo las.'],w:'Order in a negative sentence: no, then the pronoun, then the verb.',en:'I don\'t have them.'},
+{s:'Voy a comprar el coche.',r:'el coche',o:['Lo voy a comprar.','Voy a lo comprar.','Voy lo a comprar.'],w:'With an infinitive, put the pronoun before the conjugated verb (Lo voy a comprar) or attach it to the infinitive (Voy a comprarlo). Both are correct; never in between.',en:'I\'m going to buy it.'},
+{s:'Quiero ver la película.',r:'la película',o:['Quiero verla.','Quiero la ver.','Quiero verlo.'],w:'Attached to the infinitive: verla. La película is feminine, so la.',en:'I want to see it.'},
+{s:'She loves you.',en:1,o:['Ella te quiere.','Ella quiere te.','Ella le quiere.'],w:'Te = you (as the object). It goes before the conjugated verb.'},
+{s:'They invite us.',en:1,o:['Nos invitan.','Invitan nos.','Les invitan.'],w:'Nos = us. Before the conjugated verb.'},
+{s:'Conozco a Juan.',r:'a Juan',o:['Lo conozco.','La conozco.','Les conozco.'],w:'Juan is who you know: direct object, masculine, so lo. (In Spain you will also hear le for a man: "le conozco". That is called leísmo.)',en:'I know him.'},
+{s:'Escribo los correos.',r:'los correos',o:['Los escribo.','Les escribo.','Las escribo.'],w:'Los correos is masculine plural: los.',en:'I write them.'},
+{s:'Pago la cuenta.',r:'la cuenta',o:['La pago.','Lo pago.','Le pago.'],w:'La cuenta is feminine singular: la.',en:'I pay it.'},
+{s:'Estoy haciendo la tarea.',r:'la tarea',o:['Estoy haciéndola.','Estoy la haciendo.','Estoy haciendola.'],w:'With an -ndo form, attach the pronoun and add an accent to keep the stress (haciéndola), or put it first: La estoy haciendo.',en:'I\'m doing it.'},
+{s:'Do you see me?',en:1,o:['¿Me ves?','¿Ves me?','¿Te ves?'],w:'Me = me. Before the verb, even in a question.'},
+{s:'Abro las ventanas.',r:'las ventanas',o:['Las abro.','Los abro.','Les abro.'],w:'Las ventanas is feminine plural: las.',en:'I open them.'},
+{s:'Tomo el autobús.',r:'el autobús',o:['Lo tomo.','La tomo.','Le tomo.'],w:'El autobús is masculine: lo.',en:'I take it.'},
+{s:'We need help. (la ayuda)',en:1,o:['La necesitamos.','Lo necesitamos.','Necesitamos la.'],w:'La ayuda is feminine: la, before the verb.'}];
+CTX.io=[
+{s:'Doy el libro a María.',r:'a María',o:['Le doy el libro.','La doy el libro.','Lo doy el libro.'],w:'María receives the book: indirect object, so le (the same for him, her and usted). La would mean María herself is being given away!',en:'I give her the book.'},
+{s:'Mando un mensaje a mis padres.',r:'a mis padres',o:['Les mando un mensaje.','Los mando un mensaje.','Le mando un mensaje.'],w:'More than one receiver: les. Indirect pronouns never change for gender.',en:'I send them a message.'},
+{s:'He gives the book to me.',en:1,o:['Me da el libro.','Da me el libro.','Le da el libro.'],w:'Me = to me. Before the conjugated verb.'},
+{s:'I buy a coffee for you.',en:1,o:['Te compro un café.','Compro te un café.','Me compras un café.'],w:'Te = for you. Indirect objects cover both "to" and "for" someone.'},
+{s:'Escribo una carta a mi abuela.',r:'a mi abuela',o:['Le escribo una carta.','La escribo una carta.','Les escribo una carta.'],w:'Your grandmother receives the letter: le. The letter itself is the direct object.',en:'I write her a letter.'},
+{s:'She makes dinner for us.',en:1,o:['Nos prepara la cena.','Prepara nos la cena.','Les prepara la cena.'],w:'Nos = for us.'},
+{s:'Pregunto a la profesora.',r:'a la profesora',o:['Le pregunto.','La pregunto.','Lo pregunto.'],w:'In Spanish you ask TO someone (preguntar a alguien), so it is indirect: le.',en:'I ask her.'},
+{s:'Digo la verdad a mis hijos.',r:'a mis hijos',o:['Les digo la verdad.','Los digo la verdad.','Le digo la verdad.'],w:'You tell the truth TO them: indirect plural, les.',en:'I tell them the truth.'},
+{s:'Can you lend me your pen?',en:1,o:['¿Me prestas tu bolígrafo?','¿Te prestas tu bolígrafo?','¿Prestas me tu bolígrafo?'],w:'Me = to me, before the verb.'},
+{s:'Le hiervo el agua a mi madre.',q:'Is this sentence correct?',o:['Yes: le and "a mi madre" both point to her, and Spanish often uses both.','No: you can\'t use le and "a mi madre" together.'],w:'Using le together with the person (a mi madre, a Juan) is normal and very common. It means: I boil the water for my mother.',en:'I boil the water for my mother.'},
+{s:'Voy a enviar un regalo a Pedro.',r:'a Pedro',o:['Voy a enviarle un regalo.','Voy a enviarlo un regalo.','Voy le a enviar un regalo.'],w:'Same placement rules as direct pronouns: attach it to the infinitive (enviarle) or put it first (Le voy a enviar).',en:'I\'m going to send him a gift.'},
+{s:'They don\'t answer us.',en:1,o:['No nos contestan.','Nos no contestan.','No contestan nos.'],w:'No, then the pronoun, then the verb.'},
+{s:'Explico la lección a los estudiantes.',r:'a los estudiantes',o:['Les explico la lección.','Los explico la lección.','Le explico la lección.'],w:'You explain it TO them: les.',en:'I explain the lesson to them.'},
+{s:'Me gusta el café.',q:'In this sentence, what is "me"?',o:['An indirect object: the coffee is pleasing to me.','A direct object: I like the coffee.','A reflexive pronoun.'],w:'Gustar works backwards: el café gusta (pleases) a mí. That is why gustar, encantar and interesar always take me, te, le, nos, os, les.',en:'I like coffee.'},
+{s:'A ella le encanta bailar.',q:'Why does it have both "a ella" and "le"?',o:['Le is required; "a ella" adds emphasis or makes it clear who.','It is a mistake: use only one of them.','"A ella" is the subject.'],w:'Le can mean him, her or you, so "a ella" clears it up or adds emphasis. Le cannot be dropped; "a ella" can.',en:'She loves dancing.'},
+{s:'Pido ayuda al camarero.',r:'al camarero',o:['Le pido ayuda.','Lo pido ayuda.','Les pido ayuda.'],w:'You ask the waiter FOR help: he receives the request, so le.',en:'I ask him for help.'},
+{s:'Traigo flores a ustedes.',r:'a ustedes',o:['Les traigo flores.','Los traigo flores.','Le traigo flores.'],w:'Ustedes takes les.',en:'I bring you all flowers.'},
+{s:'Te doy mi número.',q:'What does this mean?',o:['I give you my number.','You give me your number.','I give myself my number.'],w:'Te = to you, and doy = I give.',en:'I give you my number.'}];
+CTX.dd=[
+{s:'Doy el libro a María.',r:'el libro and a María',o:['Se lo doy.','Le lo doy.','Lo le doy.'],w:'Indirect comes first, then direct. And le turns into se before lo: never "le lo".',en:'I give it to her.'},
+{s:'Le hiervo el agua a mi madre.',r:'el agua and a mi madre',o:['Se la hiervo.','Se lo hiervo.','Le la hiervo.'],w:'Agua is feminine, so la. Le becomes se before la.',en:'I boil it for her.'},
+{s:'Me da el libro.',r:'el libro',o:['Me lo da.','Lo me da.','Se lo da.'],w:'Only le and les change to se. Me stays me. Order: indirect (me) then direct (lo).',en:'He gives it to me.'},
+{s:'Te compro las flores.',r:'las flores',o:['Te las compro.','Las te compro.','Se las compro.'],w:'Te first, then las. Te doesn\'t change.',en:'I buy them for you.'},
+{s:'Mando los mensajes a mis padres.',r:'los mensajes and a mis padres',o:['Se los mando.','Les los mando.','Los les mando.'],w:'Les also becomes se: never "les los".',en:'I send them to them.'},
+{s:'Nos explica la lección.',r:'la lección',o:['Nos la explica.','La nos explica.','Se la explica.'],w:'Nos first, then la.',en:'He explains it to us.'},
+{s:'Digo la verdad a ustedes.',r:'la verdad and a ustedes',o:['Se la digo.','Les la digo.','Se lo digo.'],w:'La verdad is feminine: la. Les becomes se.',en:'I tell it to you all.'},
+{s:'Voy a dar el regalo a Ana.',r:'el regalo and a Ana',o:['Voy a dárselo.','Voy a darlelo.','Voy a darselo a.'],w:'Attach both to the infinitive, se then lo, with an accent to keep the stress: dárselo. Or put both first: Se lo voy a dar.',en:'I\'m going to give it to her.'},
+{s:'Can you give it to me? (el libro)',en:1,o:['¿Me lo das?','¿Lo me das?','¿Me la das?'],w:'Me then lo. Libro is masculine.'},
+{s:'No te lo presto.',q:'What does this mean?',o:['I won\'t lend it to you.','You don\'t lend it to me.','I don\'t lend you to him.'],w:'No + te (to you) + lo (it) + presto (I lend).',en:'I won\'t lend it to you.'},
+{s:'Pido la cuenta al camarero.',r:'la cuenta and al camarero',o:['Se la pido.','Le la pido.','Se lo pido.'],w:'La cuenta: la. Al camarero: le, which becomes se.',en:'I ask him for it.'},
+{s:'Se lo doy.',q:'Who could "se" be here?',o:['Him, her, you (usted), them or you all: context tells you.','Only "himself".','Only "them".'],w:'Le and les both turn into se, so se lo doy can be to him, her, you or them. Add a él, a ella, a usted to make it clear: Se lo doy a ella.',en:'I give it to him / her / you / them.'},
+{s:'Envío las fotos a mi hermano.',r:'las fotos and a mi hermano',o:['Se las envío.','Le las envío.','Se los envío.'],w:'Las fotos is feminine (la foto, short for la fotografía): las. Le becomes se.',en:'I send them to him.'},
+{s:'Te estoy preparando la cena.',r:'la cena',o:['Te la estoy preparando.','La te estoy preparando.','Te lo estoy preparando.'],w:'Both pronouns go first together (te la), or both attach: Estoy preparándotela.',en:'I\'m making it for you.'},
+{s:'Nos dan los billetes.',r:'los billetes',o:['Nos los dan.','Los nos dan.','Se los dan.'],w:'Nos then los. Nos doesn\'t change.',en:'They give them to us.'},
+{s:'Pongo la chaqueta al niño.',r:'la chaqueta and al niño',o:['Se la pongo.','Le la pongo.','Se lo pongo.'],w:'La chaqueta: la. Al niño: le, which becomes se before la.',en:'I put it on him.'},
+{s:'Me lavo las manos.',r:'las manos',o:['Me las lavo.','Las me lavo.','Me los lavo.'],w:'A reflexive pronoun counts as the first pronoun too: reflexive, then direct. Las manos is feminine plural.',en:'I wash them.'},
+{s:'Quiero enseñar la casa a ustedes.',r:'la casa and a ustedes',o:['Quiero enseñársela.','Quiero enseñarlesla.','Quiero se la enseñar.'],w:'Les becomes se; attach both with an accent: enseñársela. Or both first: Se la quiero enseñar.',en:'I want to show it to you all.'}];
 /* ---------- units ---------- */
 const presReg=v=>!v.sc&&!v.yo&&!(v.o&&v.o.pres);
 const presStem=v=>v.sc&&(!v.yo||v.ym);
@@ -757,6 +819,7 @@ const subjReg=v=>!v.sc&&!v.yo&&!(v.o&&(v.o.subj||v.o.pres));
 const GROUPS=[
  {k:'pres',n:'Present',d:'What happens now, usually, or is always true.'},
  {k:'refl',n:'Reflexive verbs',d:'Verbs whose action comes back to the subject: me levanto, te llamas.'},
+ {k:'obj',n:'Object pronouns',d:'Lo, la, le, se lo: swapping nouns for pronouns so you don\'t repeat yourself.'},
  {k:'past',n:'Past',d:'What happened (preterite) and what used to happen (imperfect).'},
  {k:'fc',n:'Future and conditional',d:'"Will" and "would". One set of stems, used twice.'},
  {k:'subj',n:'Subjunctive',d:'The mood for wishes, feelings, doubt and opinions.'}];
@@ -795,6 +858,24 @@ const UNITS=[
 <tr><td><i>Duermo ocho horas.</i> I sleep eight hours.</td><td><i>Me duermo.</i> I fall asleep.</td></tr>
 <tr><td><i>Pongo la mesa.</i> I set the table.</td><td><i>Me pongo triste.</i> I get sad.</td></tr></table>
 <div class="note">Feeling: <i>Siento frío</i> (I feel cold, a thing) vs. <i>Me siento bien</i> (I feel well, a state).</div>`},
+{g:'obj',ctx:'do',name:'Direct object pronouns',ex:'lo compro · la leo',L:`
+<h3>What they do</h3><p>A direct object is the thing or person that receives the action directly: <i>Compro <b>el pan</b></i>. Ask "what?" or "whom?": what do I buy? el pan. Once you've mentioned it, swap it for a pronoun so you don't repeat it: <i><b>Lo</b> compro</i> (I buy it).</p>
+<table><tr><th>Spanish</th><th>Meaning</th></tr><tr><td>me</td><td>me</td></tr><tr><td>te</td><td>you</td></tr><tr><td>lo / la</td><td>him, it (m.) / her, it (f.), you (usted)</td></tr><tr><td>nos</td><td>us</td></tr><tr><td>os</td><td>you all (Spain)</td></tr><tr><td>los / las</td><td>them (m. / f.), you all (ustedes)</td></tr></table>
+<h3>Where it goes</h3><ul><li>Right before the conjugated verb: <i><b>Lo</b> compro. No <b>lo</b> compro.</i></li><li>With an infinitive or -ndo form: first, or attached: <i><b>Lo</b> voy a comprar = Voy a comprar<b>lo</b>. <b>La</b> estoy haciendo = Estoy haciéndo<b>la</b></i> (the accent keeps the stress).</li></ul>
+<div class="note">Match the gender of the noun, not the English: <i>el agua</i> is feminine (it only uses el because of the stressed a-), so <i>la hiervo</i>. People count too: <i>Veo a Ana → La veo.</i></div>`},
+{g:'obj',ctx:'io',name:'Indirect object pronouns',ex:'me da · les mando',L:`
+<h3>What they do</h3><p>The indirect object is the person who receives the direct object, or who the action is done to or for: <i>Doy el libro <b>a María</b></i>. Ask "to whom?" or "for whom?".</p>
+<table><tr><th>Spanish</th><th>Meaning</th></tr><tr><td>me</td><td>to me / for me</td></tr><tr><td>te</td><td>to you / for you</td></tr><tr><td>le</td><td>to him / to her / to you (usted)</td></tr><tr><td>nos</td><td>to us / for us</td></tr><tr><td>os</td><td>to you all / for you all (Spain)</td></tr><tr><td>les</td><td>to them / for them / to you all (ustedes)</td></tr></table>
+<p><i><b>Me</b> da el libro.</i> He gives the book to me. <i><b>Te</b> compro un café.</i> I buy a coffee for you. <i><b>Le</b> escribo una carta.</i> I write a letter to him/her. <i><b>Nos</b> prepara la cena.</i> She makes dinner for us. <i><b>Les</b> mando un mensaje.</i> I send them a message.</p>
+<div class="note">Le and les never change for gender. Spanish often keeps the person as well: <i><b>Le</b> hiervo el agua <b>a mi madre</b></i>. The le is required; "a mi madre" makes it clear who. Placement rules are the same as for direct pronouns.</div>
+<h3>Gustar uses these</h3><p><i><b>Me</b> gusta el café</i> literally means "coffee is pleasing <b>to me</b>". That is why gustar, encantar and interesar always take me, te, le, nos, os, les.</p>`},
+{g:'obj',ctx:'dd',name:'Both together: se lo',ex:'se lo doy · se la hiervo',L:`
+<h3>Two pronouns, one order</h3><p>You can replace both objects at once: <i>Doy el libro a María → <b>Se lo</b> doy</i> (I give it to her). The order is always <b>indirect, then direct</b>: the person, then the thing.</p>
+<ul><li><i>Me da el libro → <b>Me lo</b> da.</i> He gives it to me.</li><li><i>Te compro las flores → <b>Te las</b> compro.</i> I buy them for you.</li><li><i>Nos explica la lección → <b>Nos la</b> explica.</i> He explains it to us.</li></ul>
+<div class="note red"><b>Le and les become se</b> when lo, la, los or las comes next. Never "le lo": <i>Le doy el libro → <b>Se lo</b> doy. Le hiervo el agua → <b>Se la</b> hiervo</i> (agua is feminine).</div>
+<h3>The pattern</h3><table><tr><th>Indirect alone</th><th>Indirect + lo/la/los/las</th></tr><tr><td>me, te, <b>le</b>, nos, os, <b>les</b></td><td>me, te, <b>se</b>, nos, os, <b>se</b></td></tr></table>
+<p>Because se can mean him, her, you or them, add the person when it's unclear: <i>Se lo doy <b>a ella</b>.</i></p>
+<h3>Placement</h3><p>The pair stays together: both before the conjugated verb (<i>Se lo voy a dar</i>), or both attached with an accent (<i>Voy a dár<b>selo</b></i>). Reflexives join the same queue: <i>Me lavo las manos → <b>Me las</b> lavo.</i></p>`},
 {g:'past',t:'pret',name:'Preterite: regular',ex:'hablé · comió · vivieron',f:v=>!pretIrr(v),m:['hablar','comer','vivir'],L:`
 <h3>What it means</h3><p>A completed action at a specific point: <i>Ayer hablé con Ana</i> (Yesterday I spoke with Ana). Think snapshot: it started, it ended, done.</p>
 <h3>How to build it</h3><ul><li>-ar: é, aste, ó, amos, asteis, aron</li><li>-er and -ir share one set: í, iste, ió, imos, isteis, ieron</li></ul>
@@ -843,7 +924,7 @@ const UNITS=[
 ];
 UNITS.forEach((u,k)=>{u.id=k+1;if(!u.ctx){u.pool=VERBS.filter(u.f).map(v=>v.i);u.set=new Set(u.pool)}});
 
-const CTXN={pi:'Preterite or imperfect?',si:'Subjunctive or indicative?',rf:'Reflexive or not?'};
+const CTXN={pi:'Preterite or imperfect?',si:'Subjunctive or indicative?',rf:'Reflexive or not?',do:'Direct object pronouns',io:'Indirect object pronouns',dd:'Both pronouns together'};
 function ctxAns(u,x){const v=VB[x.v];
  if(u==='rf'){const t=x.t||'pres',r=conj(v,t,x.p).f,n=conjB(v,t,x.p).f;return x.a==='r'?{g:r,b:n,gl:'reflexive',bl:'not reflexive'}:{g:n,b:r,gl:'not reflexive',bl:'reflexive'}}
  const lab={pret:'preterite',impf:'imperfect',pres:'indicative',subj:'subjunctive'},alt=u==='pi'?(x.a==='pret'?'impf':'pret'):(x.a==='pres'?'subj':'pres');
@@ -926,7 +1007,7 @@ function viewPath(){
  <div class="row">${due?`<a class="btn sun" href="#review">Review ${due} due</a>`:''}<a class="btn${due?' ghost':' sun'}" href="#unit-${nu.id}">${unitStats(nu).seen?'Continue':'Start'}: unit ${nu.id}</a></div>
  <p style="margin:12px 0 0;font-size:13px;color:var(--mute)">Accuracy so far: ${acc}</p></div></div>`;
  main.innerHTML=`<div class="wrap sec">${wordsBlock()}${GROUPS.map(g=>`<section class="grp"><header><h2>${g.n}</h2><p>${g.d}</p></header><div class="tiles">${UNITS.filter(u=>u.g===g.k).map(u=>{const s=unitStats(u),pc=Math.round(s.m*100);
-  return `<a class="tile${u===nu?' next':''}" href="#unit-${u.id}">${u===nu?'<span class="tag">Next up</span>':s.due?`<span class="tag">${s.due} due</span>`:''}<span class="num">${u.id}</span><h3>${u.name}</h3><div class="ex">${u.ex}</div><div class="meter"><i style="width:${pc}%"></i></div><div class="tmeta"><span>${pc}% mastered</span><span>${u.ctx?CTX[u.ctx].length+' sentences':u.pool.length+' verbs'}</span></div></a>`}).join('')}</div></section>`).join('')}
+  return `<a class="tile${u===nu?' next':''}" href="#unit-${u.id}">${u===nu?'<span class="tag">Next up</span>':s.due?`<span class="tag">${s.due} due</span>`:''}<span class="num">${u.id}</span><h3>${u.name}</h3><div class="ex">${u.ex}</div><div class="meter"><i style="width:${pc}%"></i></div><div class="tmeta"><span>${pc}% mastered</span><span>${u.ctx?CTX[u.ctx].length+(CTX[u.ctx][0].o?' questions':' sentences'):u.pool.length+' verbs'}</span></div></a>`}).join('')}</div></section>`).join('')}
  <div class="how"><div><h3>Learn, then recall</h3><p>Each unit opens with the pattern. Practice makes you type the form, which builds memory far better than recognising it.</p></div><div><h3>Spaced repetition</h3><p>Right answers come back in 1, 2, 4, 8, 16 then 32 days. A miss comes back later in the same session and again today.</p></div><div><h3>Mix it up</h3><p>Review pulls due cards from every tense at once. Mixing tenses forces you to choose, which is the real skill.</p></div></div>
  <div class="set"><label><input type="checkbox" id="vos" ${S.meta.vos?'checked':''}> Practise vosotros forms (used in Spain)</label><span id="rst"><button class="lnk" id="rstb">Reset all progress</button></span></div></div>`;
  main.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{b.classList.toggle('open');if(b.classList.contains('open'))say(WORDS[+b.dataset.w][0])});
@@ -940,7 +1021,7 @@ function formTable(verbs,t){const ps=persons();
 function viewUnit(u){
  setNav('');const s=unitStats(u);
  topx.innerHTML=`<div class="uhead"><div><a href="#path" style="color:#cfd8ff">← Path</a><h1 style="margin-top:8px">${u.id}. ${u.name}</h1><p>${u.ctx?'Pick the right form in real sentences, then see why.':TN[u.t]+' · '+u.pool.length+' verbs · '+Math.round(s.m*100)+'% mastered'+(s.due?' · '+s.due+' due':'')}</p></div><button class="btn sun" id="go">Practise ${u.ctx?10:12} cards</button></div>`;
- const right=u.ctx?`<h3>Example sentences</h3>${CTX[u.ctx].slice(0,6).map(x=>`<p>${x.s.replace('___','<b>'+ctxAns(u.ctx,x).g+'</b>')}<br><span class="en">${x.en}</span></p>`).join('')}`
+ const right=u.ctx?`<h3>Example sentences</h3>${CTX[u.ctx].filter(x=>!x.q&&!x.en1).slice(0,6).map(x=>x.o?`<p>${x.en===1?'<span class="en">'+x.s+'</span> → <b>'+x.o[0]+'</b>':x.s+' → <b>'+x.o[0]+'</b>'}<br><span class="en">${x.en===1?'':x.en}</span></p>`:`<p>${x.s.replace('___','<b>'+ctxAns(u.ctx,x).g+'</b>')}<br><span class="en">${x.en}</span></p>`).join('')}`
   :`<h3>Model verbs</h3>${formTable(u.m,u.t)}<div class="key"><span class="f"><b>stem</b><u>ending</u></span><span class="f x"><b>irregular</b></span></div>`;
  main.innerHTML=`<div class="wrap sec"><div class="lesson"><div>${u.L}</div><div>${right}</div></div>
  ${u.ctx?'':`<h3 style="margin:30px 0 10px">Verbs in this unit</h3><div class="chips">${u.pool.map(v=>`<a class="chip" href="#verbs" data-vv="${v}">${v}</a>`).join('')}</div>`}
@@ -1059,8 +1140,24 @@ function check(it,raw){
  document.getElementById('sp').onclick=()=>say(r.f);
  document.getElementById('chk').focus();
 }
+function renderChoice(it){
+ const x=CTX[it.u][it.i],eng1=x.en===1;
+ const opts=shuffle(x.o.map((t,k)=>({t,ok:k===0})));
+ const q=x.q||(eng1?'How do you say this in Spanish?':`Replace <b>${x.r}</b> with ${x.r.includes(' and ')?'pronouns':'a pronoun'}.`);
+ shell(`<span class="ctag">${CTXN[it.u]}</span>
+ <p class="sent" style="margin-bottom:6px">${eng1?`<span class="en">"${x.s}"</span>`:x.s.replace(x.r||'\u0000',`<u class="hlw">${x.r}</u>`)}</p><p style="color:var(--mute)">${q}</p>
+ <div class="opts list">${opts.map((o,k)=>`<button data-o="${k}">${o.t}</button>`).join('')}</div><div id="fb"></div>`);
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(SES.ans)return;SES.ans=true;const o=opts[+b.dataset.o];SES.n++;
+  const res=o.ok?'ok':'bad';if(o.ok)SES.right++;else SES.miss.push({q:x.s,a:x.o[0]});
+  record(it,res);if(!o.ok&&!it.re)SES.items.splice(Math.min(SES.i+4,SES.items.length),0,{kind:'ctx',u:it.u,i:it.i,re:1});
+  document.querySelectorAll('[data-o]').forEach((bb,k)=>{if(opts[k].ok)bb.classList.add('ok');else if(bb===b)bb.classList.add('bad')});
+  const sp=/^[¿A-ZÁÉÍÓÚÑa-záéíóúñ]/.test(x.o[0])&&!x.q?x.o[0]:'';
+  document.getElementById('fb').innerHTML=`<div class="fb"><div class="verdict ${res}">${o.ok?'Correct':'The answer is: '+x.o[0]}</div><p class="why">${x.w}</p>${!eng1&&x.en?`<p class="en">${x.en}</p>`:''}<div class="row">${sp?'<button class="spk" id="sp">▶ Hear it</button>':''}<button class="btn" id="nx">Continue</button></div></div>`;
+  const spb=document.getElementById('sp');if(spb)spb.onclick=()=>say(sp);const nx=document.getElementById('nx');nx.onclick=next;nx.focus()});
+}
 function renderCtx(it){
  if(it.u==='w')return renderWord(it);
+ if(CTX[it.u][it.i].o)return renderChoice(it);
  const x=CTX[it.u][it.i],v=VB[x.v],A=ctxAns(it.u,x),good=A.g,cap=x.s.startsWith('___');
  const opts=shuffle([{f:A.g,l:A.gl,ok:1},{f:A.b,l:A.bl,ok:0}]);
  const fill=f=>cap?f[0].toUpperCase()+f.slice(1):f;
