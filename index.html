@@ -84,6 +84,14 @@ td.hl{background:var(--sunt)}
 .set{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center;margin-top:18px;font-size:15px}
 .set label{display:flex;gap:8px;align-items:center;min-height:44px}
 .set input{width:20px;height:20px}
+.bk{margin-top:18px;border:2px solid var(--line);border-radius:16px;padding:4px 18px}
+.bk[open]{padding-bottom:18px}
+.bk summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--blue)}
+.bk p{color:var(--mute);font-size:15px;max-width:70ch}
+.bk h3{margin:18px 0 8px}
+.bk textarea{display:block;width:100%;min-height:90px;margin:10px 0;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+.bk textarea[hidden]{display:none}
+.bkm{font-size:14px;color:var(--mute)}
 .lnk{background:none;border:0;color:var(--red);text-decoration:underline;padding:8px 0;min-height:44px}
 /* tiles for forms */
 .f{display:inline-flex;border-radius:7px;overflow:hidden;font-weight:600;white-space:nowrap;vertical-align:middle}
@@ -1009,12 +1017,52 @@ function viewPath(){
  main.innerHTML=`<div class="wrap sec">${wordsBlock()}${GROUPS.map(g=>`<section class="grp"><header><h2>${g.n}</h2><p>${g.d}</p></header><div class="tiles">${UNITS.filter(u=>u.g===g.k).map(u=>{const s=unitStats(u),pc=Math.round(s.m*100);
   return `<a class="tile${u===nu?' next':''}" href="#unit-${u.id}">${u===nu?'<span class="tag">Next up</span>':s.due?`<span class="tag">${s.due} due</span>`:''}<span class="num">${u.id}</span><h3>${u.name}</h3><div class="ex">${u.ex}</div><div class="meter"><i style="width:${pc}%"></i></div><div class="tmeta"><span>${pc}% mastered</span><span>${u.ctx?CTX[u.ctx].length+(CTX[u.ctx][0].o?' questions':' sentences'):u.pool.length+' verbs'}</span></div></a>`}).join('')}</div></section>`).join('')}
  <div class="how"><div><h3>Learn, then recall</h3><p>Each unit opens with the pattern. Practice makes you type the form, which builds memory far better than recognising it.</p></div><div><h3>Spaced repetition</h3><p>Right answers come back in 1, 2, 4, 8, 16 then 32 days. A miss comes back later in the same session and again today.</p></div><div><h3>Mix it up</h3><p>Review pulls due cards from every tense at once. Mixing tenses forces you to choose, which is the real skill.</p></div></div>
- <div class="set"><label><input type="checkbox" id="vos" ${S.meta.vos?'checked':''}> Practise vosotros forms (used in Spain)</label><span id="rst"><button class="lnk" id="rstb">Reset all progress</button></span></div></div>`;
+ <div class="set"><label><input type="checkbox" id="vos" ${S.meta.vos?'checked':''}> Practise vosotros forms (used in Spain)</label><span id="rst"><button class="lnk" id="rstb">Reset all progress</button></span></div>
+ <details class="bk" id="bk"><summary>Back up or move your progress</summary>
+ <p>Your progress is saved in this browser only. Make a backup code and keep it somewhere safe, like a note or an email to yourself. Paste it into this box on another phone, computer or browser to carry your progress over.</p>
+ <div class="row"><button class="btn" id="bkmk">Make a backup code</button><button class="btn ghost" id="bkcp" hidden>Copy code</button><span id="bkm1" class="bkm"></span></div>
+ <textarea id="bkout" readonly hidden aria-label="Your backup code"></textarea>
+ <h3>Restore from a code</h3>
+ <textarea id="bkin" placeholder="Paste a backup code here" aria-label="Backup code to restore"></textarea>
+ <div class="row"><button class="btn ghost" id="bkrs">Restore progress</button><span id="bkm2" class="bkm"></span></div></details></div>`;
  main.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{b.classList.toggle('open');if(b.classList.contains('open'))say(WORDS[+b.dataset.w][0])});
  document.getElementById('wq').onclick=()=>{const T=today(),ids=new Set(wotd());[1,2].forEach(d=>{const N=WORDS.length;[0,1,2,3,4].forEach(k=>ids.add((((T-d)*5+k)%N+N)%N))});start(shuffle([...ids].slice(0,5)).concat(shuffle([...ids].slice(5)).slice(0,5)).map(i=>({kind:'ctx',u:'w',i})),null)};
  document.getElementById('vos').onchange=e=>{S.meta.vos=e.target.checked;persist('meta');viewPath()};
  document.getElementById('rstb').onclick=()=>{const r=document.getElementById('rst');r.innerHTML='Erase every card and streak? <button class="lnk" id="rsy">Yes, erase</button> <button class="lnk" style="color:var(--blue)" id="rsn">Keep it</button>';
   document.getElementById('rsn').onclick=viewPath;document.getElementById('rsy').onclick=()=>{DOCS.forEach(d=>{if(d!=='meta')S.cards[d]={}});S.meta={days:[],total:0,right:0,vos:S.meta.vos};DOCS.forEach(persist);viewPath()}};
+ bindBackup();
+}
+/* ---------- backup codes ---------- */
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function packCode(){
+ const json=JSON.stringify({v:1,cards:S.cards,meta:S.meta});
+ try{if(window.CompressionStream){const st=new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));return 'CJ1.'+b64(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}
+ return 'CJ0.'+b64(new TextEncoder().encode(json));
+}
+async function unpackCode(code){
+ code=code.replace(/\s+/g,'');const h=code.slice(0,4),bytes=unb64(code.slice(4));let json;
+ if(h==='CJ1.'){const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));json=await new Response(st).text()}
+ else if(h==='CJ0.')json=new TextDecoder().decode(bytes);else throw new Error('format');
+ const x=JSON.parse(json);if(!x||typeof x.cards!=='object'||typeof x.meta!=='object')throw new Error('shape');
+ const ok=c=>Array.isArray(c)&&c.length===4&&c.every(n=>Number.isFinite(n));
+ const cards={};DOCS.forEach(d=>{if(d==='meta')return;cards[d]={};const src=x.cards[d]||{};for(const k in src)if(typeof k==='string'&&k.length<60&&ok(src[k]))cards[d][k]=src[k].slice()});
+ const m=x.meta;const meta={days:Array.isArray(m.days)?m.days.filter(Number.isFinite).slice(-400):[],total:Number.isFinite(m.total)?m.total:0,right:Number.isFinite(m.right)?m.right:0,vos:!!m.vos};
+ return {cards,meta};
+}
+function bindBackup(){
+ const g=id=>document.getElementById(id);if(!g('bkmk'))return;
+ let pending=null;
+ g('bkmk').onclick=async()=>{const out=g('bkout');out.value=await packCode();out.hidden=false;g('bkcp').hidden=false;g('bkm1').textContent=learned()+' forms learned, '+streak()+'-day streak.'};
+ g('bkcp').onclick=()=>{const out=g('bkout');const done=()=>{g('bkm1').textContent='Copied. Paste it somewhere safe.'};
+  try{navigator.clipboard.writeText(out.value).then(done,()=>{out.select();g('bkm1').textContent='Select the code and copy it.'})}catch(e){out.select();g('bkm1').textContent='Select the code and copy it.'}};
+ g('bkin').oninput=()=>{pending=null;g('bkrs').textContent='Restore progress';g('bkm2').textContent=''};
+ g('bkrs').onclick=async()=>{
+  if(pending){DOCS.forEach(d=>{if(d!=='meta')S.cards[d]=pending.cards[d]});S.meta=pending.meta;DOCS.forEach(persist);pending=null;viewPath();const m=document.getElementById('bkm2');if(m){document.getElementById('bk').open=true;m.textContent='Progress restored.'}return}
+  const t=g('bkin').value.trim();if(!t){g('bkm2').textContent='Paste a code first.';return}
+  try{pending=await unpackCode(t);let n=0;for(const d in pending.cards)for(const k in pending.cards[d])if(pending.cards[d][k][0]>=1)n++;
+   g('bkm2').textContent='This code has '+n+' forms learned. Restoring replaces the progress in this browser ('+learned()+' forms learned).';g('bkrs').textContent='Yes, replace my progress';g('bkrs').classList.remove('ghost')}
+  catch(e){pending=null;g('bkm2').textContent='That code doesn\'t look right. Check you copied all of it.'}};
 }
 function formTable(verbs,t){const ps=persons();
  return `<div class="scroll"><table><thead><tr><th></th>${verbs.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>${ps.map(p=>`<tr><td class="pr">${PRS[p]}</td>${verbs.map(v=>`<td>${tileF(conj(VB[v],t,p))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
