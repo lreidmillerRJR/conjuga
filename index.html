@@ -116,7 +116,8 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-
 th{font-weight:600;color:var(--mute);font-size:14px}
 td.pr{color:var(--mute);white-space:nowrap;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
+.chip{text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
+.chip.seen{background:var(--stemt);border-color:var(--stemt);color:var(--blue)}
 .chip.on{background:var(--band);color:#fff;border-color:var(--band)}
 .chip:hover{border-color:var(--blue)}
 /* practice */
@@ -980,9 +981,12 @@ async function connect(){
 function unitStats(u){
  const T=today();
  if(u.ctx){const n=CTX[u.ctx].length;let sc=0,due=0,seen=0;CTX[u.ctx].forEach((_,i)=>{const c=S.cards.ctx[u.ctx+'.'+i];if(c){seen++;sc+=Math.min(c[0],2);if(c[1]<=T)due++}});return {m:sc/(2*n),due,seen}}
- const map=S.cards[u.t],ps=new Set(persons());let sc=0,due=0,seen=0;
- for(const k in map){const [v,p]=k.split('.');if(!u.set.has(v)||!ps.has(+p))continue;const c=map[k];seen++;sc+=Math.min(c[0],3);if(c[1]<=T)due++}
- const target=Math.min(u.pool.length*ps.size,40);return {m:Math.min(1,sc/(3*target)),due,seen};
+ /* mastery counts every verb in the unit: a verb is mastered once two of its forms
+    have each been answered right on three different days (box 3) */
+ const map=S.cards[u.t],ps=new Set(persons()),vsum={};let due=0,seen=0;
+ for(const k in map){const [v,p]=k.split('.');if(!u.set.has(v)||!ps.has(+p))continue;const c=map[k];seen++;vsum[v]=(vsum[v]||0)+Math.min(c[0],3);if(c[1]<=T)due++}
+ const m=u.pool.reduce((a,v)=>a+Math.min(1,(vsum[v]||0)/6),0)/u.pool.length;
+ return {m,due,seen,vs:Object.keys(vsum).length,vset:vsum};
 }
 function allDue(){const T=today(),out=[];const ps=new Set(persons());
  TENSES.forEach(t=>{for(const k in S.cards[t]){const c=S.cards[t][k];const [v,p]=k.split('.');if(c[1]<=T&&VB[v]&&ps.has(+p))out.push({kind:'conj',v,t,p:+p,d:c[1]})}});
@@ -1015,7 +1019,7 @@ function viewPath(){
  <div class="row">${due?`<a class="btn sun" href="#review">Review ${due} due</a>`:''}<a class="btn${due?' ghost':' sun'}" href="#unit-${nu.id}">${unitStats(nu).seen?'Continue':'Start'}: unit ${nu.id}</a></div>
  <p style="margin:12px 0 0;font-size:13px;color:var(--mute)">Accuracy so far: ${acc}</p></div></div>`;
  main.innerHTML=`<div class="wrap sec">${wordsBlock()}${GROUPS.map(g=>`<section class="grp"><header><h2>${g.n}</h2><p>${g.d}</p></header><div class="tiles">${UNITS.filter(u=>u.g===g.k).map(u=>{const s=unitStats(u),pc=Math.round(s.m*100);
-  return `<a class="tile${u===nu?' next':''}" href="#unit-${u.id}">${u===nu?'<span class="tag">Next up</span>':s.due?`<span class="tag">${s.due} due</span>`:''}<span class="num">${u.id}</span><h3>${u.name}</h3><div class="ex">${u.ex}</div><div class="meter"><i style="width:${pc}%"></i></div><div class="tmeta"><span>${pc}% mastered</span><span>${u.ctx?CTX[u.ctx].length+(CTX[u.ctx][0].o?' questions':' sentences'):u.pool.length+' verbs'}</span></div></a>`}).join('')}</div></section>`).join('')}
+  return `<a class="tile${u===nu?' next':''}" href="#unit-${u.id}">${u===nu?'<span class="tag">Next up</span>':s.due?`<span class="tag">${s.due} due</span>`:''}<span class="num">${u.id}</span><h3>${u.name}</h3><div class="ex">${u.ex}</div><div class="meter"><i style="width:${pc}%"></i></div><div class="tmeta"><span>${pc}% mastered</span><span>${u.ctx?CTX[u.ctx].length+(CTX[u.ctx][0].o?' questions':' sentences'):s.vs+' of '+u.pool.length+' verbs seen'}</span></div></a>`}).join('')}</div></section>`).join('')}
  <div class="how"><div><h3>Learn, then recall</h3><p>Each unit opens with the pattern. Practice makes you type the form, which builds memory far better than recognising it.</p></div><div><h3>Spaced repetition</h3><p>Right answers come back in 1, 2, 4, 8, 16 then 32 days. A miss comes back later in the same session and again today.</p></div><div><h3>Mix it up</h3><p>Review pulls due cards from every tense at once. Mixing tenses forces you to choose, which is the real skill.</p></div></div>
  <div class="set"><label><input type="checkbox" id="vos" ${S.meta.vos?'checked':''}> Practise vosotros forms (used in Spain)</label><span id="rst"><button class="lnk" id="rstb">Reset all progress</button></span></div>
  <details class="bk" id="bk"><summary>Back up or move your progress</summary>
@@ -1068,11 +1072,11 @@ function formTable(verbs,t){const ps=persons();
  return `<div class="scroll"><table><thead><tr><th></th>${verbs.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>${ps.map(p=>`<tr><td class="pr">${PRS[p]}</td>${verbs.map(v=>`<td>${tileF(conj(VB[v],t,p))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function viewUnit(u){
  setNav('');const s=unitStats(u);
- topx.innerHTML=`<div class="uhead"><div><a href="#path" style="color:#cfd8ff">← Path</a><h1 style="margin-top:8px">${u.id}. ${u.name}</h1><p>${u.ctx?'Pick the right form in real sentences, then see why.':TN[u.t]+' · '+u.pool.length+' verbs · '+Math.round(s.m*100)+'% mastered'+(s.due?' · '+s.due+' due':'')}</p></div><button class="btn sun" id="go">Practise ${u.ctx?10:12} cards</button></div>`;
+ topx.innerHTML=`<div class="uhead"><div><a href="#path" style="color:#cfd8ff">← Path</a><h1 style="margin-top:8px">${u.id}. ${u.name}</h1><p>${u.ctx?'Pick the right form in real sentences, then see why.':TN[u.t]+' · '+s.vs+' of '+u.pool.length+' verbs seen · '+Math.round(s.m*100)+'% mastered'+(s.due?' · '+s.due+' due':'')}</p></div><button class="btn sun" id="go">Practise ${u.ctx?10:12} cards</button></div>`;
  const right=u.ctx?`<h3>Example sentences</h3>${CTX[u.ctx].filter(x=>!x.q&&!x.en1).slice(0,6).map(x=>x.o?`<p>${x.en===1?'<span class="en">'+x.s+'</span> → <b>'+x.o[0]+'</b>':x.s+' → <b>'+x.o[0]+'</b>'}<br><span class="en">${x.en===1?'':x.en}</span></p>`:`<p>${x.s.replace('___','<b>'+ctxAns(u.ctx,x).g+'</b>')}<br><span class="en">${x.en}</span></p>`).join('')}`
   :`<h3>Model verbs</h3>${formTable(u.m,u.t)}<div class="key"><span class="f"><b>stem</b><u>ending</u></span><span class="f x"><b>irregular</b></span></div>`;
  main.innerHTML=`<div class="wrap sec"><div class="lesson"><div>${u.L}</div><div>${right}</div></div>
- ${u.ctx?'':`<h3 style="margin:30px 0 10px">Verbs in this unit</h3><div class="chips">${u.pool.map(v=>`<a class="chip" href="#verbs" data-vv="${v}">${v}</a>`).join('')}</div>`}
+ ${u.ctx?'':`<h3 style="margin:30px 0 10px">Verbs in this unit</h3><p style="color:var(--mute);margin:-4px 0 10px">${s.vs} of ${u.pool.length} practised so far (ticked). New verbs come in each session, most common first.</p><div class="chips">${u.pool.map(v=>`<a class="chip${s.vset[v]!==undefined?' seen':''}" href="#verbs" data-vv="${v}">${s.vset[v]!==undefined?'✓ ':''}${v}</a>`).join('')}</div>`}
  <div class="row" style="margin-top:26px"><button class="btn sun" id="go2">Practise now</button>${u.id<UNITS.length?`<a class="btn ghost" href="#unit-${u.id+1}">Next unit →</a>`:''}</div></div>`;
  document.getElementById('go').onclick=document.getElementById('go2').onclick=()=>start(build(u),u);
  main.querySelectorAll('[data-vv]').forEach(a=>a.onclick=()=>{CUR=a.dataset.vv});
@@ -1083,13 +1087,18 @@ function build(u){
  if(u.ctx){const L=CTX[u.ctx].map((_,i)=>({kind:'ctx',u:u.ctx,i,c:S.cards.ctx[u.ctx+'.'+i]}));
   const due=L.filter(x=>x.c&&x.c[1]<=T),fresh=shuffle(L.filter(x=>!x.c)),rest=shuffle(L.filter(x=>x.c&&x.c[1]>T)).sort((a,b)=>a.c[0]-b.c[0]);
   return shuffle([...due,...fresh,...rest].slice(0,10))}
- const ps=persons(),map=S.cards[u.t],due=[],seen=[],out=[];
- u.pool.forEach(v=>ps.forEach(p=>{const c=map[v+'.'+p];if(c)(c[1]<=T?due:seen).push({kind:'conj',v,t:u.t,p,c})}));
- due.sort((a,b)=>a.c[1]-b.c[1]);out.push(...due.slice(0,7));
- let nNew=Math.min(6,12-out.length);
- for(let pass=0;pass<3&&nNew>0;pass++)for(const v of u.pool){if(nNew<=0)break;const un=ps.filter(p=>!map[v+'.'+p]&&!out.some(x=>x.v===v&&x.p===p));if(!un.length)continue;out.push({kind:'conj',v,t:u.t,p:un[Math.floor(Math.random()*un.length)]});nNew--}
- shuffle(seen).sort((a,b)=>a.c[0]-b.c[0]);for(const x of seen){if(out.length>=12)break;if(!out.includes(x))out.push(x)}
- let guard=0;while(out.length<12&&guard++<200){const v=u.pool[Math.floor(Math.random()*u.pool.length)],p=ps[Math.floor(Math.random()*ps.length)];if(!out.some(x=>x.v===v&&x.p===p))out.push({kind:'conj',v,t:u.t,p})}
+ /* one card per verb per session; due reviews first, then verbs never seen (most common first),
+    then untried persons of known verbs, then the weakest cards */
+ const ps=persons(),map=S.cards[u.t],due=[],seen=[],out=[],seenV=new Set(),used={};
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ u.pool.forEach(v=>ps.forEach(p=>{const c=map[v+'.'+p];if(c){seenV.add(v);(c[1]<=T?due:seen).push({kind:'conj',v,t:u.t,p,c})}}));
+ const take=(x,max)=>{if((used[x.v]||0)>=max||out.some(y=>y.v===x.v&&y.p===x.p))return false;used[x.v]=(used[x.v]||0)+1;out.push(x);return true};
+ due.sort((a,b)=>a.c[1]-b.c[1]);for(const x of due){if(out.length>=6)break;take(x,1)}
+ let nNew=0;for(const v of u.pool){if(out.length>=12||nNew>=8)break;if(!seenV.has(v)&&take({kind:'conj',v,t:u.t,p:pick(ps)},1))nNew++}
+ for(const x of due){if(out.length>=12)break;take(x,1)}
+ for(const v of shuffle([...seenV])){if(out.length>=12)break;const un=ps.filter(p=>!map[v+'.'+p]);if(un.length)take({kind:'conj',v,t:u.t,p:pick(un)},1)}
+ shuffle(seen).sort((a,b)=>a.c[0]-b.c[0]);for(const x of seen){if(out.length>=12)break;take(x,1)}
+ let guard=0;while(out.length<12&&guard++<300)take({kind:'conj',v:pick(u.pool),t:u.t,p:pick(ps)},2);
  return shuffle(out);
 }
 function viewReview(){
