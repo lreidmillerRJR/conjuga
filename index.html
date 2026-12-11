@@ -117,6 +117,15 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 td.pr{color:var(--mute);white-space:nowrap;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs .chip{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;font-size:15px;font-weight:600}
+.iintro{font-size:17px;max-width:75ch}
+.ig{margin:30px 0}
+.ig p{color:var(--mute);max-width:75ch}
+.cnt{font:600 13px Inter,sans-serif;background:var(--soft);color:var(--mute);border-radius:99px;padding:2px 8px;vertical-align:middle}
+table.irr td.iv a{font-weight:600;color:var(--ink)}
+table.irr td.iv small{display:block;color:var(--mute);font-size:13px;max-width:22ch}
+b.stem{color:var(--red);font-size:17px}
 .chip.seen{background:var(--stemt);border-color:var(--stemt);color:var(--blue)}
 .chip.on{background:var(--band);color:#fff;border-color:var(--band)}
 .chip:hover{border-color:var(--blue)}
@@ -183,7 +192,7 @@ td button.cell{background:none;border:0;padding:0;cursor:pointer;display:inline-
 <header class="top"><div class="wrap">
   <div class="bar">
     <a class="logo" href="#path"><i><b>habl</b><u>o</u></i>Conjuga</a>
-    <nav id="nav"><a href="#path" data-v="path">Path</a><a href="#review" data-v="review">Review <span class="pill" id="duePill">0</span></a><a href="#verbs" data-v="verbs">Verb tables</a></nav>
+    <nav id="nav"><a href="#path" data-v="path">Path</a><a href="#review" data-v="review">Review <span class="pill" id="duePill">0</span></a><a href="#verbs" data-v="verbs">Verb tables</a><a href="#irregulars" data-v="irr">Irregulars</a></nav>
     <div class="sync" id="sync">Progress saved on this device</div>
   </div>
   <div id="topx"></div>
@@ -414,6 +423,8 @@ const RAW=[
 ['hervir','boil','',{sc:'ie'}],
 ['sugerir','suggest','',{sc:'ie'}],
 ['exigir','demand','',{yo:'exijo'}],
+['haber','have','had',{g:'to have (helping verb: he comido = I have eaten); hay = there is',ps:'hub',f:'habr',on:'Haber is irregular here: learn it by heart (he, has, ha, hemos, habéis, han).',o:{pres:['he','has','ha','hemos','habéis','han'],subj:['haya','hayas','haya','hayamos','hayáis','hayan']}}],
+['caber','fit','fit',{yo:'quepo',ps:'cup',f:'cabr'}],
 ['levantarse','get up','got up',{}],
 ['despertarse','wake up','woke up',{sc:'ie'}],
 ['acostarse','go to bed','went to bed',{sc:'ue'}],
@@ -1004,6 +1015,7 @@ function route(){
  SES=null;const h=location.hash.slice(1);
  if(h==='review')return viewReview();
  if(h==='verbs')return viewVerbs();
+ if(h==='irregulars'||h.startsWith('irr-'))return viewIrr(h.slice(4)||'pres');
  const m=h.match(/^unit-(\d+)$/);if(m&&UNITS[+m[1]-1])return viewUnit(UNITS[+m[1]-1]);
  viewPath();
 }
@@ -1112,6 +1124,57 @@ function viewReview(){
  if(rv)rv.onclick=()=>start(due.slice(0,20),null);
  if(mx)mx.onclick=()=>{const ps=new Set(persons());const all=[];started.forEach(t=>{for(const k in S.cards[t]){const [v,p]=k.split('.');if(VB[v]&&ps.has(+p))all.push({kind:'conj',v,t,p:+p,b:S.cards[t][k][0]})}});
   shuffle(all).sort((a,b)=>a.b-b.b);start(shuffle(all.slice(0,Math.max(12,Math.min(30,all.length))).slice(0,15)),null)};
+}
+/* ---------- irregulars reference ---------- */
+const nr=f=>VERBS.filter(v=>!v.r&&f(v)).map(v=>v.i);
+const IRR={
+pres:{n:'Present',intro:'Most present-tense irregulars only change in some persons. The red tiles are the forms that break the regular pattern.',g:[
+ {h:'Completely irregular',d:'Learn these whole: they are some of the most used verbs in Spanish.',v:['ser','estar','ir','haber','dar','ver','oír']},
+ {h:'-go in the yo form',d:'Only yo is odd and ends in -go. Some also stem-change in the other boot forms: tengo but tienes, digo but dices. Compounds follow their base verb.',ps:[0,1,3],v:['tener','venir','decir','hacer','poner','salir','traer','caer','valer','mantener','obtener','contener','detener','suponer','proponer','deshacer','atraer']},
+ {h:'-zco in the yo form',d:'Verbs ending in a vowel + -cer or -cir change c → zc in yo only.',ps:[0,1],v:nr(v=>v.yo&&/zco$/.test(v.yo))},
+ {h:'Other odd yo forms',d:'saber → sé and caber → quepo, plus spelling changes that keep the sound: g → j (dirijo), c → z (convenzo), gu → g (sigo).',ps:[0,1],v:['saber','caber','dirigir','escoger','proteger','recoger','exigir','corregir','elegir','convencer','seguir','conseguir']},
+ {h:'Stem change e → ie',d:'Inside the boot only (yo, tú, él, ellos). Nosotros and vosotros keep the e.',ps:[0,3],v:nr(v=>v.sc==='ie'&&(!v.yo||v.ym))},
+ {h:'Stem change o → ue',d:'Inside the boot only. Nosotros and vosotros keep the o.',ps:[0,3],v:nr(v=>v.sc==='ue'&&(!v.yo||v.ym))},
+ {h:'Stem change e → i',d:'Only -ir verbs. Inside the boot only.',ps:[0,3],v:nr(v=>v.sc==='i')},
+ {h:'Stem change u → ue',d:'Only one verb does this.',ps:[0,3],v:['jugar']},
+ {h:'Accent on the stem',d:'Regular endings, but the í or ú carries an accent inside the boot.',ps:[0,3],v:['enviar','continuar']}]},
+pret:{n:'Preterite',intro:'Irregular preterites mostly use a new stem. Strong-stem verbs share one set of endings with no accents: -e, -iste, -o, -imos, -isteis, -ieron.',g:[
+ {h:'Completely irregular',d:'Ser and ir share the same forms: fui means "I was" or "I went", and context tells you which. Dar and ver are tiny and take no accents.',v:['ser','ir','dar','ver']},
+ {h:'Strong stems with u',d:'tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, saber → sup-, haber → hub-, caber → cup-, andar → anduv-. Compounds follow their base verb.',v:['tener','estar','poder','poner','saber','haber','caber','andar','mantener','obtener','contener','detener','suponer','proponer']},
+ {h:'Strong stems with i',d:'querer → quis-, venir → vin-, hacer → hic-. Note the spelling hizo.',v:['querer','venir','hacer','deshacer']},
+ {h:'Strong stems with j',d:'Same endings, but ellos ends in -eron, not -ieron: dijeron, trajeron, condujeron.',v:['decir','traer','conducir','producir','traducir','reducir','atraer']},
+ {h:'-ir stem changers',d:'Only él/ella and ellos change: e → i, o → u.',ps:[0,2,5],v:nr(v=>cls(v)==='ir'&&v.sc&&!v.ps&&!(v.o&&v.o.pret))},
+ {h:'i becomes y',d:'When the stem ends in a vowel, él and ellos use y, and the other forms take an accent.',ps:[0,1,2,5],v:['leer','creer','caer','oír']},
+ {h:'Spelling change in yo',d:'-car → -qué, -gar → -gué, -zar → -cé, only in yo, to keep the sound. The rest is regular.',ps:[0,2],v:nr(v=>cls(v)==='ar'&&/[cgz]$/.test(stm(v))&&!v.ps)}]},
+impf:{n:'Imperfect',intro:'The easiest tense: only three verbs in the whole language are irregular. Everything else follows -aba or -ía.',g:[
+ {h:'The only three',d:'ser → era, ir → iba, ver → veía.',v:['ser','ir','ver']}]},
+fc:{n:'Future and conditional',fc:1,intro:'Twelve core verbs have an irregular stem. The endings never change: future -é, -ás, -á, -emos, -éis, -án; conditional -ía, -ías, -ía, -íamos, -íais, -ían. The future and the conditional always share the stem: if you know tendré (I will have), you know tendría (I would have). Ser, estar and ir are regular here: seré / sería, estaré / estaría, iré / iría.',g:[
+ {h:'Drop the -e- of the infinitive',d:'Five verbs.',v:['caber','haber','poder','querer','saber']},
+ {h:'Drop the vowel and add -d-',d:'Five verbs.',v:['poner','salir','tener','valer','venir']},
+ {h:'Unique stems',d:'Two verbs.',v:['decir','hacer']},
+ {h:'Compounds follow their base verb',d:'Any verb built on one of the twelve gets the same stem change: mantener like tener, suponer like poner, deshacer like hacer.',v:['mantener','obtener','contener','detener','suponer','proponer','deshacer']}],
+ tip:'Watch out: <b>querría</b> (I would want, conditional, double r) vs. <b>quería</b> (I wanted / used to want, imperfect, single r).'},
+subj:{n:'Subjunctive',intro:'The present subjunctive is built from the yo form of the present, so most of its irregulars are ones you already know. Only six verbs go their own way.',g:[
+ {h:'The six true irregulars (DISHES)',d:'dar, ir, ser, haber, estar, saber: these do not come from the yo form.',v:['dar','ir','ser','haber','estar','saber']},
+ {h:'Odd yo, odd subjunctive',d:'The odd yo form carries into every person: tengo → tenga, tengamos.',ps:[0,3],v:['tener','venir','decir','hacer','poner','salir','traer','caer','oír','ver','valer','caber','conocer','parecer','conducir','seguir','elegir','dirigir']},
+ {h:'Stem changers keep the boot',d:'-ar and -er stem changers change inside the boot only, just like the present.',ps:[0,3],v:nr(v=>v.sc&&cls(v)!=='ir'&&!v.yo)},
+ {h:'-ir stem changers also change nosotros',d:'The twist: nosotros and vosotros take e → i or o → u (sintamos, durmamos, pidamos).',ps:[0,3],v:nr(v=>v.sc&&cls(v)==='ir'&&(!v.yo||v.ym))},
+ {h:'Spelling changes',d:'-car → -que, -gar → -gue, -zar → -ce in every person, to keep the sound.',ps:[0,3],v:nr(v=>cls(v)==='ar'&&/[cgz]$/.test(stm(v))&&!v.sc)}]}};
+const ITAB=['pres','pret','impf','fc','subj'];
+function viewIrr(k){
+ if(!IRR[k])k='pres';setNav('irr');const X=IRR[k],t=k==='fc'?'fut':k;
+ topx.innerHTML=`<div class="uhead"><div><h1>Irregular verbs</h1><p>Every irregular pattern on the site, tense by tense, with the verbs that follow it. Tap a verb for its full table, or a form to hear it.</p></div></div>`;
+ const vcell=v=>`<td class="iv"><a href="#verbs" data-vv="${v.i}">${v.i}</a><small>${gloss(v).split(/[;,(]/)[0].trim()}</small></td>`;
+ const cell=(v,tt,p)=>{const r=conj(v,tt,p);return `<td><button class="cell" data-say="${r.f}" title="${eng(v,tt,p)}">${tile(r,r.f!==regular(v,tt,p))}</button></td>`};
+ const grp=G=>{const vs=G.v.filter(x=>VB[x]).map(x=>VB[x]);let head,rows;
+  if(X.fc){head=`<th>Verb</th><th>Stem</th><th>Future (yo)</th><th>Conditional (yo)</th>`;rows=vs.map(v=>`<tr>${vcell(v)}<td><b class="stem">${v.f}-</b></td>${cell(v,'fut',0)}${cell(v,'cond',0)}</tr>`).join('')}
+  else{const ps=(G.ps||persons()).filter(p=>p!==4||S.meta.vos);head=`<th>Verb</th>${ps.map(p=>`<th>${PRS[p]}</th>`).join('')}`;rows=vs.map(v=>`<tr>${vcell(v)}${ps.map(p=>cell(v,t,p)).join('')}</tr>`).join('')}
+  return `<section class="ig"><h3>${G.h} <span class="cnt">${vs.length}</span></h3><p>${G.d}</p><div class="scroll"><table class="irr"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div></section>`};
+ main.innerHTML=`<div class="wrap sec"><div class="tabs">${ITAB.map(x=>`<a class="chip${x===k?' on':''}" href="#irr-${x}">${IRR[x].n}</a>`).join('')}</div>
+ <p class="iintro">${X.intro}</p>${X.tip?`<div class="note">${X.tip}</div>`:''}${X.g.map(grp).join('')}
+ <div class="key"><span class="f"><b>regular</b><u>ending</u></span><span class="f x"><b>irregular</b><u>form</u></span><span>Hover a form for its English meaning.</span></div></div>`;
+ main.querySelectorAll('[data-vv]').forEach(a=>a.onclick=()=>{CUR=a.dataset.vv;HL=null});
+ main.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
 }
 let CUR='tener',HL=null,IDX=null;
 function buildIdx(){IDX=new Map();VERBS.forEach(v=>TENSES.forEach(t=>[0,1,2,3,4,5].forEach(p=>{const f=bare(conj(v,t,p).f);const b=bare(conjB(v,t,p).f);[f,b].forEach(k=>{if(!IDX.has(k))IDX.set(k,[]);const L=IDX.get(k);if(!L.some(h=>h.v===v.i&&h.t===t&&h.p===p))L.push({v:v.i,t,p})})})))}
